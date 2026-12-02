@@ -51,8 +51,14 @@ class TrabalhoEmGrupo {
 class Lembrete {
   - dataAviso: Date?
   - fixado: boolean
+  - arquivado: boolean = false
   - etiqueta: string
   + alternarFixacao(): void
+  + arquivar(): void
+  + estaFixado(): boolean
+  + estaArquivado(): boolean
+  + getDataAviso(): Date?
+  + getEtiqueta(): string
 }
 
 class Workspace {
