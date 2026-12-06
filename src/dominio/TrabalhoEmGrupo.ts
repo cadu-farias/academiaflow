@@ -26,13 +26,13 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
       throw new Error('Os títulos das etapas devem ser únicos');
     }
 
-    this.colegasDeEquipe = [...colegasDeEquipe];
-    this.etapas = etapas.map((etapa) => ({ ...etapa }));
+    this.colegasDeEquipe = colegasDeEquipe.slice();
+    this.etapas = this.copiarEtapas(etapas);
     this.atualizarConclusao();
   }
 
   getColegasDeEquipe(): string[] {
-    return [...this.colegasDeEquipe];
+    return this.colegasDeEquipe.slice();
   }
 
   getPapelDoAluno(): string {
@@ -40,7 +40,7 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
   }
 
   getEtapas(): EtapaTrabalho[] {
-    return this.etapas.map((etapa) => ({ ...etapa }));
+    return this.copiarEtapas(this.etapas);
   }
 
   marcarEtapaComoEntregue(tituloEtapa: string): void {
@@ -81,6 +81,20 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
       `Papel do aluno: ${this.papelDoAluno}`,
       `Progresso: ${progresso}%`,
     ].join('\n');
+  }
+
+  private copiarEtapas(etapas: readonly EtapaTrabalho[]): EtapaTrabalho[] {
+    let copias: EtapaTrabalho[] = [];
+
+    for (let etapa of etapas) {
+      copias.push({
+        titulo: etapa.titulo,
+        responsavel: etapa.responsavel,
+        entregue: etapa.entregue,
+      });
+    }
+
+    return copias;
   }
 
   private atualizarConclusao(): void {
