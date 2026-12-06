@@ -24,28 +24,39 @@ abstract class ItemAcademico {
   + {abstract} obterExibicaoFormatada(): string
 }
 
-class AtividadePratica {
+abstract class AtividadeComPrazo {
   - dataLimite: Date
   - concluida: boolean = false
   - dataConclusao: Date?
   - origem: "PROFESSOR" | "AUTOESTUDO"
+  + getDataLimite(): Date
+  + getDataConclusao(): Date?
+  + getOrigem(): Origem
+  + estaPendente(): boolean
+  + verificarSeAtrasada(): boolean
+  + calcularDiasRestantes(): number
+  # registrarConclusao(): void
+}
+
+class AtividadePratica {
   - checklist: Array<ItemChecklist>
   - linkEntrega: string?
   + marcarComoConcluida(): void
-  + verificarSeAtrasada(): boolean
-  + calcularDiasRestantes(): number
   + adicionarItemChecklist(descricao: string): void
 }
 
 class TrabalhoEmGrupo {
-  - dataLimite: Date
-  - concluida: boolean
-  - dataConclusao: Date?
   - colegasDeEquipe: string[]
   - papelDoAluno: string
   - etapas: Array<EtapaTrabalho>
+  + getColegasDeEquipe(): string[]
+  + getPapelDoAluno(): string
+  + getEtapas(): EtapaTrabalho[]
   + marcarEtapaComoEntregue(tituloEtapa: string): void
   + progressoPercentual(): number
+  + obterCategoria(): string
+  + obterExibicaoFormatada(): string
+  - atualizarConclusao(): void
 }
 
 class Lembrete {
@@ -96,8 +107,9 @@ class Estudante {
 class DadosIniciais {
 }
 
-ItemAcademico <|-- AtividadePratica
-ItemAcademico <|-- TrabalhoEmGrupo
+ItemAcademico <|-- AtividadeComPrazo
+AtividadeComPrazo <|-- AtividadePratica
+AtividadeComPrazo <|-- TrabalhoEmGrupo
 ItemAcademico <|-- Lembrete
 
 Workspace o-- "0..*" ItemAcademico : gerencia (agregação)
