@@ -39,6 +39,7 @@ AcademiaFlow/
 │   ├── dominio/                   ← ⚠️ CAMADA PURA — nada de DOM/localStorage/alert aqui
 │   │   ├── domain.model.ts        ← tipos/contratos compartilhados (não editar sem issue)
 │   │   ├── ItemAcademico.ts       ← classe base abstrata        (CADU)
+│   │   ├── AtividadeComPrazo.ts   ← prazos e conclusão compartilhados
 │   │   ├── AtividadePratica.ts    ← subclasse                    (Luan)
 │   │   ├── TrabalhoEmGrupo.ts     ← subclasse                    (Igor)
 │   │   ├── Lembrete.ts            ← subclasse                    (Felipe)
