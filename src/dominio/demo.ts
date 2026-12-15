@@ -43,7 +43,7 @@ function criarItem(dados: ItemInicial, codigo: string): ItemAcademico {
         descricao,
       );
 
-      if (dados.dataConclusao) {
+      if ("dataConclusao" in dados && dados.dataConclusao) {
         atividade.marcarComoConcluida();
       }
 
