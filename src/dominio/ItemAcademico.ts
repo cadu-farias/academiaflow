@@ -48,6 +48,14 @@ export abstract class ItemAcademico {
     return this.dataCriacao;
   }
 
+  restaurarDataCriacao(dataCriacao: Date): void {
+    if (!Number.isFinite(dataCriacao.getTime())) {
+      throw new Error("Data de criação inválida");
+    }
+
+    this.dataCriacao = new Date(dataCriacao.getTime());
+  }
+
   getWorkspaceId(): string {
     return this.workspaceId;
   }

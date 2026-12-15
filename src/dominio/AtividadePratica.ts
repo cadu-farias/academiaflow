@@ -31,7 +31,7 @@ export class AtividadePratica extends AtividadeComPrazo {
 
     return `Título: ${this.getTitulo()} \nDescrição: ${this.getDescricao()}\nData de criação: ${this.getDataCriacao().getDate()}/${this.getDataCriacao().getMonth() + 1}/${this.getDataCriacao().getFullYear()}\nWorkspace Id:${this.getWorkspaceId()}\nData limite:${this.getDataLimite()}\nData de conclusão:${dataConclusao}\nOrigem:${this.getOrigem()}\nLink de entrega:${linkEntrega}\nCategoria:${this.obterCategoria()}\nPendente:${this.estaPendente() ? "SIM" : "NÃO"}`;
   }
-  marcarComoConcluida(): void {
-    this.registrarConclusao();
+  marcarComoConcluida(dataConclusao?: Date): void {
+    this.registrarConclusao(dataConclusao);
   }
 }

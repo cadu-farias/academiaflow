@@ -45,7 +45,7 @@ function criarItem(dados: ItemInicial, codigo: string): ItemAcademico {
       );
 
       if ("dataConclusao" in dados && dados.dataConclusao) {
-        atividade.marcarComoConcluida();
+        atividade.marcarComoConcluida(new Date(dados.dataConclusao + "T00:00:00"));
       }
 
       return atividade;
@@ -110,8 +110,12 @@ for (const disciplina of dadosIniciais.estudante.workspaces) {
     disciplina.professor,
   );
 
-  for (const item of disciplina.itens) {
-    workspace.adicionarItem(criarItem(item, workspace.getCodigo()));
+  for (const dados of disciplina.itens) {
+    const item = criarItem(dados, workspace.getCodigo());
+    if (dados.dataCriacao) {
+      item.restaurarDataCriacao(new Date(dados.dataCriacao + "T00:00:00"));
+    }
+    workspace.adicionarItem(item);
   }
 
   estudante.adicionarWorkspace(workspace);
