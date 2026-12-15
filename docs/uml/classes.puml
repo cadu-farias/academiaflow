@@ -1,4 +1,5 @@
 @startuml classes
+!pragma layout smetana
 skinparam classAttributeIconSize 0
 skinparam class {
   BackgroundColor White
@@ -7,48 +8,73 @@ skinparam class {
 }
 title AcademiaFlow — Diagrama de Classes do Domínio
 
+' ===== Tipos compartilhados (domain.model.ts) =====
+
+enum Origem <<type>> {
+  PROFESSOR
+  AUTOESTUDO
+}
+
+interface EtapaTrabalho {
+  + titulo: string {readOnly}
+  + responsavel: string {readOnly}
+  + entregue: boolean
+}
+
+' ===== Hierarquia de itens =====
+
 abstract class ItemAcademico {
-  # id: string
-  # titulo: string
-  # descricao: string
-  # dataCriacao: Date
-  # workspaceId: string
-  + validarTitulo(titulo: string): void
-  + validarDescricao(descricao: string): void
+  - {static} proximoId: number
+  - id: string
+  - titulo: string
+  - descricao: string
+  - dataCriacao: Date
+  - workspaceId: string
+  + validarTitulo(titulo: string): boolean
+  + validarDescricao(descricao: string): boolean
   + getId(): string
   + getTitulo(): string
+  + getDescricao(): string
+  + getDataCriacao(): Date
+  + restaurarDataCriacao(dataCriacao: Date): void
   + getWorkspaceId(): string
-  + resumo(): string
+  + getDataLimite(): Date?
+  + getDataConclusao(): Date?
+  + getOrigem(): Origem?
+  + verificarSeAtrasada(): boolean
+  + estaFixado(): boolean
+  + estaArquivado(): boolean
   + {abstract} obterCategoria(): string
   + {abstract} estaPendente(): boolean
   + {abstract} obterExibicaoFormatada(): string
 }
 
 abstract class AtividadeComPrazo {
-  - dataLimite: Date
+  - dataLimite: Date {readOnly}
   - concluida: boolean = false
   - dataConclusao: Date?
-  - origem: "PROFESSOR" | "AUTOESTUDO"
+  - origem: Origem {readOnly}
   + getDataLimite(): Date
   + getDataConclusao(): Date?
   + getOrigem(): Origem
   + estaPendente(): boolean
   + verificarSeAtrasada(): boolean
   + calcularDiasRestantes(): number
-  # registrarConclusao(): void
+  # registrarConclusao(dataConclusao?: Date): void
 }
 
 class AtividadePratica {
-  - checklist: Array<ItemChecklist>
   - linkEntrega: string?
-  + marcarComoConcluida(): void
-  + adicionarItemChecklist(descricao: string): void
+  + getLinkEntrega(): string?
+  + marcarComoConcluida(dataConclusao?: Date): void
+  + obterCategoria(): string
+  + obterExibicaoFormatada(): string
 }
 
 class TrabalhoEmGrupo {
-  - colegasDeEquipe: string[]
-  - papelDoAluno: string
-  - etapas: Array<EtapaTrabalho>
+  - colegasDeEquipe: string[] {readOnly}
+  - papelDoAluno: string {readOnly}
+  - etapas: EtapaTrabalho[] {readOnly}
   + getColegasDeEquipe(): string[]
   + getPapelDoAluno(): string
   + getEtapas(): EtapaTrabalho[]
@@ -61,16 +87,26 @@ class TrabalhoEmGrupo {
 }
 
 class Lembrete {
-  - dataAviso: Date?
-  - fixado: boolean
-  - arquivado: boolean = false
   - etiqueta: string
-  + alternarFixacao(): void
-  + arquivar(): void
-  + estaFixado(): boolean
-  + estaArquivado(): boolean
+  - fixado: boolean = false
+  - arquivado: boolean = false
+  - dataAviso: Date?
   + getDataAviso(): Date?
   + getEtiqueta(): string
+  + estaFixado(): boolean
+  + estaArquivado(): boolean
+  + alternarFixacao(): void
+  + arquivar(): void
+  + obterCategoria(): string
+  + estaPendente(): boolean
+  + obterExibicaoFormatada(): string
+}
+
+' ===== Agregados e dashboard =====
+
+interface WorkspaceDoEstudante {
+  + getCodigo(): string
+  + listarItens(): readonly ItemAcademico[]
 }
 
 class Workspace {
@@ -99,26 +135,45 @@ class Workspace {
 
 class Estudante {
   - nome: string
-  - workspaces: Workspace[] «protegida»
-  + adicionarWorkspace(w: Workspace): void
-  + listarWorkspaces(): Workspace[] «cópia»
-  + proximosPrazosDaSemana(): AtividadePratica[] «7 dias»
-  + atividadesEmAtraso(): AtividadePratica[]
-  + muralFixados(): Lembrete[]
+  - workspaces: WorkspaceDoEstudante[] «protegida»
+  + getNome(): string
+  + adicionarWorkspace(workspace: WorkspaceDoEstudante): void
+  + listarWorkspaces(): readonly WorkspaceDoEstudante[] «cópia»
+  + proximosPrazosDaSemana(): ItemAcademico[] «7 dias»
+  + atividadesEmAtraso(): ItemAcademico[]
+  + muralFixados(): ItemAcademico[]
   + concluidasNaSemana(): number
   + concluidasNoMes(): number
   + pendentesPorDisciplina(): Map<string, number>
+  - listarItens(): ItemAcademico[]
+  - contarConcluidas(inicio: Date, fim: Date): number
 }
 
-class DadosIniciais {
+class consultas <<módulo>> {
+  + {static} filtrarPendentes(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} filtrarConcluidas(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} filtrarFixados(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} ordenarPorPrazo(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} ordenarPorDataCadastro(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} ordenarPorOrigem(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} buscarTextual(itens: readonly ItemAcademico[], termo: string): ItemAcademico[]
+  - {static} normalizarTexto(texto: string): string
 }
+
+' ===== Relacionamentos =====
 
 ItemAcademico <|-- AtividadeComPrazo
 AtividadeComPrazo <|-- AtividadePratica
 AtividadeComPrazo <|-- TrabalhoEmGrupo
 ItemAcademico <|-- Lembrete
 
+AtividadeComPrazo --> Origem
+TrabalhoEmGrupo *-- "0..*" EtapaTrabalho : etapas
+
+Workspace ..|> WorkspaceDoEstudante
 Workspace o-- "0..*" ItemAcademico : gerencia (agregação)
-Estudante o-- "1..*" Workspace : gerencia (agregação)
-Workspace ..> DadosIniciais : carrega JSON
+Estudante o-- "0..*" WorkspaceDoEstudante : gerencia (agregação)
+Estudante ..> consultas : usa
+Workspace ..> consultas : usa
+consultas ..> ItemAcademico : filtra / ordena
 @enduml
