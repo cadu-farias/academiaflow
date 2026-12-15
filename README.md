@@ -8,11 +8,10 @@ Estudante organiza o semestre letivo em **Workspaces de Disciplina**, cada um co
 
 | Membro | Papel / Classes | Revisor |
 |---|---|---|
-| CADU | `ItemAcademico` (base), `Estudante` + Dashboard | Elryan / Igor |
-| Luan | `AtividadePratica` + Filtros/Ordenação/Busca | CADU / Felipe |
+| CADU | `ItemAcademico` (base) + `Workspace` + README | Luan / Felipe |
+| Luan | `AtividadePratica` + `Estudante` + Dashboard + Filtros/Ordenação/Busca | CADU / Igor |
 | Igor | `TrabalhoEmGrupo` + `dados-iniciais.json` + CI | Luan / CADU |
-| Felipe | `Lembrete` + UML + README | Igor / Elryan |
-| Elryan | `Workspace` | Felipe / CADU |
+| Felipe | `Lembrete` + UML | CADU / Igor |
 
 ## Pré-requisitos
 
