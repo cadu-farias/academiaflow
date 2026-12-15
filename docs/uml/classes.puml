@@ -80,16 +80,21 @@ class Workspace {
   - salaOuLink: string?
   - horario: string?
   - itens: ItemAcademico[] «protegida»
+  + getCodigo(): string
+  + getNome(): string
+  + getProfessor(): string
+  + getSalaOuLink(): string?
+  + getHorario(): string?
   + adicionarItem(item: ItemAcademico): void
   + buscarItem(id: string): ItemAcademico?
   + removerItem(id: string): boolean
-  + listarItens(): ItemAcademico[] «cópia»
-  + listarPendentes(): ItemAcademico[]
-  + listarConcluidos(): ItemAcademico[]
-  + listarEmAtraso(): AtividadePratica[]
+  + listarItens(): readonly ItemAcademico[] «cópia»
+  + listarPendentes(): readonly ItemAcademico[]
+  + listarConcluidos(): readonly ItemAcademico[]
+  + listarEmAtraso(): readonly ItemAcademico[]
   + totalAtividades(): number
   + taxaConclusao(): number «%»
-  + listarFixadosNoTopo(): Lembrete[]
+  + listarFixadosNoTopo(): readonly ItemAcademico[]
 }
 
 class Estudante {

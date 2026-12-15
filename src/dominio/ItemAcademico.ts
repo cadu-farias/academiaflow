@@ -1,6 +1,7 @@
 import type { Origem } from "./domain.model";
 
 export abstract class ItemAcademico {
+  private static proximoId = 1;
   private id: string;
   private dataCriacao: Date;
 
@@ -16,7 +17,8 @@ export abstract class ItemAcademico {
       throw new Error("Descrição inválida");
     }
 
-    this.id = `i-${Date.now()}`;
+    this.id = `i-${Date.now()}-${ItemAcademico.proximoId}`;
+    ItemAcademico.proximoId += 1;
     this.titulo = titulo;
     this.descricao = descricao;
     this.workspaceId = workspaceId;
