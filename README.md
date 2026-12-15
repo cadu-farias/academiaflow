@@ -43,7 +43,7 @@ AcademiaFlow/
 │   │   ├── TrabalhoEmGrupo.ts     ← subclasse                    (Igor)
 │   │   ├── Lembrete.ts            ← subclasse                    (Felipe)
 │   │   ├── Workspace.ts           ← agregado/disciplina          (CADU)
-│   │   ├── Estudante.ts           ← dashboard global             (CADU)
+│   │   ├── Estudante.ts           ← dashboard global             (Luan)
 │   │   ├── consultas.ts           ← filtros + ordenação + busca  (Luan)
 │   │   └── demo.ts                ← driver de demonstração (npm start) — todos atualizam
 │   └── visao/                     ← FUTURO frontend com IA (não criar arquivos agora)
