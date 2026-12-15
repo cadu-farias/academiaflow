@@ -6,13 +6,12 @@ Estudante organiza o semestre letivo em **Workspaces de Disciplina**, cada um co
 
 ## Equipe
 
-| Membro | Papel / Classes | Revisor |
-|---|---|---|
-| CADU | `ItemAcademico` (base), `Estudante` + Dashboard | Elryan / Igor |
-| Luan | `AtividadePratica` + Filtros/Ordenação/Busca | CADU / Felipe |
-| Igor | `TrabalhoEmGrupo` + `dados-iniciais.json` + CI | Luan / CADU |
-| Felipe | `Lembrete` + UML + README | Igor / Elryan |
-| Elryan | `Workspace` | Felipe / CADU |
+| **Membro** | **Papel / Classes** | **Revisor** |
+| ---------- | ------------------- | ----------- |
+| CADU | `ItemAcademico` ([PR #13](https://github.com/cadu-farias/academiaflow/pull/13)), `Workspace` ([#5](https://github.com/cadu-farias/academiaflow/issues/5)) e documentação final ([#10](https://github.com/cadu-farias/academiaflow/issues/10)) | Luan (`ItemAcademico` e documentação final), Felipe (`Workspace`) |
+| Luan | `AtividadePratica` ([PR #15](https://github.com/cadu-farias/academiaflow/pull/15)), filtros, ordenação e busca ([PR #20](https://github.com/cadu-farias/academiaflow/pull/20)), `Estudante` e dashboard ([PR #21](https://github.com/cadu-farias/academiaflow/pull/21)) | CADU (`AtividadePratica`), Igor (consultas e dashboard) |
+| Igor | `TrabalhoEmGrupo` e `AtividadeComPrazo` ([PR #18](https://github.com/cadu-farias/academiaflow/pull/18)), dados iniciais e carregamento no `demo.ts` ([PR #19](https://github.com/cadu-farias/academiaflow/pull/19)) | Luan (classes), CADU (dados iniciais) |
+| Felipe | `Lembrete` ([PR #17](https://github.com/cadu-farias/academiaflow/pull/17)) e UML final ([#9](https://github.com/cadu-farias/academiaflow/issues/9)) | CADU (revisão do PR #17), Igor (revisor indicado na [#4](https://github.com/cadu-farias/academiaflow/issues/4)), a confirmar (UML) |
 
 ## Pré-requisitos
 
@@ -43,8 +42,8 @@ AcademiaFlow/
 │   │   ├── AtividadePratica.ts    ← subclasse                    (Luan)
 │   │   ├── TrabalhoEmGrupo.ts     ← subclasse                    (Igor)
 │   │   ├── Lembrete.ts            ← subclasse                    (Felipe)
-│   │   ├── Workspace.ts           ← agregado/disciplina          (Elryan)
-│   │   ├── Estudante.ts           ← dashboard global             (CADU)
+│   │   ├── Workspace.ts           ← agregado/disciplina          (CADU)
+│   │   ├── Estudante.ts           ← dashboard global             (Luan)
 │   │   ├── consultas.ts           ← filtros + ordenação + busca  (Luan)
 │   │   └── demo.ts                ← driver de demonstração (npm start) — todos atualizam
 │   └── visao/                     ← FUTURO frontend com IA (não criar arquivos agora)
