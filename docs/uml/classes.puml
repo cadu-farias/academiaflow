@@ -21,6 +21,17 @@ interface EtapaTrabalho {
   + entregue: boolean
 }
 
+interface ItemChecklist {
+  + descricao: string {readOnly}
+  + feita: boolean
+}
+
+interface "VisitanteItem<T>" as VisitanteItem {
+  + visitarAtividade(item: AtividadePratica): T
+  + visitarTrabalho(item: TrabalhoEmGrupo): T
+  + visitarLembrete(item: Lembrete): T
+}
+
 ' ===== Hierarquia de itens =====
 
 abstract class ItemAcademico {
@@ -35,6 +46,7 @@ abstract class ItemAcademico {
   + getId(): string
   + getTitulo(): string
   + getDescricao(): string
+  + resumo(): string
   + getDataCriacao(): Date
   + restaurarDataCriacao(dataCriacao: Date): void
   + getWorkspaceId(): string
@@ -47,6 +59,7 @@ abstract class ItemAcademico {
   + {abstract} obterCategoria(): string
   + {abstract} estaPendente(): boolean
   + {abstract} obterExibicaoFormatada(): string
+  + {abstract} aceitar<T>(visitante: VisitanteItem<T>): T
 }
 
 abstract class AtividadeComPrazo {
@@ -65,10 +78,14 @@ abstract class AtividadeComPrazo {
 
 class AtividadePratica {
   - linkEntrega: string?
+  - checklist: ItemChecklist[]
   + getLinkEntrega(): string?
+  + getChecklist(): readonly ItemChecklist[]
+  + alternarItemChecklist(indice: number): void
   + marcarComoConcluida(dataConclusao?: Date): void
   + obterCategoria(): string
   + obterExibicaoFormatada(): string
+  + aceitar<T>(visitante: VisitanteItem<T>): T
 }
 
 class TrabalhoEmGrupo {
@@ -82,8 +99,9 @@ class TrabalhoEmGrupo {
   + progressoPercentual(): number
   + obterCategoria(): string
   + obterExibicaoFormatada(): string
+  + aceitar<T>(visitante: VisitanteItem<T>): T
   - copiarEtapas(etapas: readonly EtapaTrabalho[]): EtapaTrabalho[]
-  - atualizarConclusao(): void
+  - atualizarConclusao(dataConclusao?: Date): void
 }
 
 class Lembrete {
@@ -100,6 +118,7 @@ class Lembrete {
   + obterCategoria(): string
   + estaPendente(): boolean
   + obterExibicaoFormatada(): string
+  + aceitar<T>(visitante: VisitanteItem<T>): T
 }
 
 ' ===== Agregados e dashboard =====
@@ -124,7 +143,7 @@ class Workspace {
   + adicionarItem(item: ItemAcademico): void
   + buscarItem(id: string): ItemAcademico?
   + removerItem(id: string): boolean
-  + listarItens(): readonly ItemAcademico[] «cópia»
+  + listarItens(fixadosNoTopo?: boolean): readonly ItemAcademico[] «cópia»
   + listarPendentes(): readonly ItemAcademico[]
   + listarConcluidos(): readonly ItemAcademico[]
   + listarEmAtraso(): readonly ItemAcademico[]
@@ -133,12 +152,14 @@ class Workspace {
   + listarFixadosNoTopo(): readonly ItemAcademico[]
 }
 
-class Estudante {
+class "Estudante<T>" as Estudante {
   - nome: string
-  - workspaces: WorkspaceDoEstudante[] «protegida»
+  - workspaces: T[] «protegida»
   + getNome(): string
-  + adicionarWorkspace(workspace: WorkspaceDoEstudante): void
-  + listarWorkspaces(): readonly WorkspaceDoEstudante[] «cópia»
+  + adicionarWorkspace(workspace: T): void
+  + buscarWorkspace(codigo: string): T?
+  + removerWorkspace(codigo: string): boolean
+  + listarWorkspaces(): readonly T[] «cópia»
   + proximosPrazosDaSemana(): ItemAcademico[] «7 dias»
   + atividadesEmAtraso(): ItemAcademico[]
   + muralFixados(): ItemAcademico[]
@@ -153,6 +174,7 @@ class consultas <<módulo>> {
   + {static} filtrarPendentes(itens: readonly ItemAcademico[]): ItemAcademico[]
   + {static} filtrarConcluidas(itens: readonly ItemAcademico[]): ItemAcademico[]
   + {static} filtrarFixados(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} ordenarFixadosNoTopo(itens: readonly ItemAcademico[]): ItemAcademico[]
   + {static} ordenarPorPrazo(itens: readonly ItemAcademico[]): ItemAcademico[]
   + {static} ordenarPorDataCadastro(itens: readonly ItemAcademico[]): ItemAcademico[]
   + {static} ordenarPorOrigem(itens: readonly ItemAcademico[]): ItemAcademico[]
@@ -166,8 +188,10 @@ ItemAcademico <|-- AtividadeComPrazo
 AtividadeComPrazo <|-- AtividadePratica
 AtividadeComPrazo <|-- TrabalhoEmGrupo
 ItemAcademico <|-- Lembrete
+ItemAcademico ..> VisitanteItem : aceita
 
 AtividadeComPrazo --> Origem
+AtividadePratica *-- "0..*" ItemChecklist : checklist
 TrabalhoEmGrupo *-- "0..*" EtapaTrabalho : etapas
 
 Workspace ..|> WorkspaceDoEstudante

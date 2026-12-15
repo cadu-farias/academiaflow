@@ -3,7 +3,7 @@
  * O trabalho é concluído quando todas as etapas são entregues.
  */
 import { AtividadeComPrazo } from './AtividadeComPrazo';
-import type { EtapaTrabalho, Origem } from './domain.model';
+import type { EtapaTrabalho, Origem, VisitanteItem } from './domain.model';
 
 export class TrabalhoEmGrupo extends AtividadeComPrazo {
   private readonly colegasDeEquipe: string[];
@@ -18,6 +18,7 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
     colegasDeEquipe: readonly string[],
     private readonly papelDoAluno: string,
     etapas: readonly EtapaTrabalho[],
+    dataConclusao?: Date,
   ) {
     super(dataLimite, origem, titulo, workspaceId, descricao);
 
@@ -28,11 +29,15 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
 
     this.colegasDeEquipe = colegasDeEquipe.slice();
     this.etapas = this.copiarEtapas(etapas);
-    this.atualizarConclusao();
+    this.atualizarConclusao(dataConclusao);
   }
 
   getColegasDeEquipe(): string[] {
     return this.colegasDeEquipe.slice();
+  }
+
+  aceitar<T>(visitante: VisitanteItem<T>): T {
+    return visitante.visitarTrabalho(this);
   }
 
   getPapelDoAluno(): string {
@@ -97,9 +102,9 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
     return copias;
   }
 
-  private atualizarConclusao(): void {
+  private atualizarConclusao(dataConclusao?: Date): void {
     if (this.progressoPercentual() === 100) {
-      this.registrarConclusao();
+      this.registrarConclusao(dataConclusao);
     }
   }
 }

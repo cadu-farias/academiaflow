@@ -1,18 +1,149 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AcademiaFlow — Runner do Domínio</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; color: #0e1a24; }
-    code { background: #f1f4f7; padding: 2px 6px; border-radius: 4px; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de Estudos</title>
+  <link rel="stylesheet" href="./src/visao/estilos.css">
 </head>
-<body>
-  <h1>AcademiaFlow</h1>
-  <p>Runner do <strong>domínio</strong> (camada de POO). O frontend completo será feito depois, com apoio de IA.</p>
-  <p>Abra o <code>DevTools (F12)</code> → aba <code>Console</code> para ver a saída do driver <code>src/dominio/demo.ts</code>.</p>
-  <script type="module" src="src/dominio/demo.ts"></script>
+<body class="bg-body-tertiary app-shell">
+  <header class="navbar navbar-dark app-navbar">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="./"><span class="brand-mark" aria-hidden="true">A</span><span>Agenda de Estudos</span></a>
+    </div>
+  </header>
+  <main class="container-xl py-4 py-lg-5">
+    <div class="row g-4 g-xl-5">
+      <aside class="col-lg-3">
+        <section class="card sidebar-card">
+          <div class="card-header d-flex align-items-center justify-content-between gap-2">
+            <h2 class="h6 mb-0">Disciplinas</h2>
+            <button id="nova-disciplina" class="btn btn-sm btn-outline-primary" type="button">Nova disciplina</button>
+          </div>
+          <nav id="disciplinas" class="list-group list-group-flush" aria-label="Disciplinas"></nav>
+        </section>
+      </aside>
+      <div class="col-lg-9">
+        <div id="aviso-armazenamento" class="alert alert-warning py-2" role="status" hidden></div>
+        <div id="mensagem" role="status" aria-live="polite"></div>
+        <section id="painel" aria-labelledby="titulo-painel">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h1 id="titulo-painel" class="h3 mb-0">Visão geral</h1>
+            <a href="#consulta-itens" class="btn btn-outline-primary">Consultar todos os itens</a>
+          </div>
+          <div class="row g-3 mb-3" id="indicadores"></div>
+          <div class="row g-3" id="listas-painel"></div>
+        </section>
+        <section id="disciplina" hidden aria-labelledby="nome-disciplina">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+            <div>
+              <h1 id="nome-disciplina" class="h3 mb-1"></h1>
+              <p id="dados-disciplina" class="text-body-secondary mb-0"></p>
+              <p id="metricas-disciplina" class="small text-body-secondary mt-2 mb-0"></p>
+            </div>
+            <div class="d-flex gap-2">
+              <button id="remover-disciplina" type="button" class="btn btn-outline-danger">Remover disciplina</button>
+              <button id="novo-item" type="button" class="btn btn-primary">Novo item</button>
+            </div>
+          </div>
+        </section>
+        <section id="consulta-itens" class="card course-card" aria-labelledby="titulo-consulta">
+            <div class="card-header">
+              <h2 id="titulo-consulta" class="h6 mb-0">Itens de todas as disciplinas</h2>
+            </div>
+            <div class="card-body">
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="busca">Buscar itens</label>
+                  <input class="form-control" id="busca" type="search" placeholder="Título ou descrição">
+                </div>
+                <div class="col-sm-3">
+                  <label class="form-label" for="filtro">Mostrar</label>
+                  <select class="form-select" id="filtro">
+                    <option value="">Todos</option>
+                    <option value="pendentes">Pendentes</option>
+                    <option value="concluidas">Concluídas</option>
+                    <option value="fixados">Fixados</option>
+                  </select>
+                </div>
+                <div class="col-sm-3">
+                  <label class="form-label" for="ordem">Ordenar por</label>
+                  <select class="form-select" id="ordem">
+                    <option value="">Padrão</option>
+                    <option value="prazo">Prazo</option>
+                    <option value="cadastro">Cadastro</option>
+                    <option value="origem">Origem</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 course-table">
+                  <thead class="table-light"><tr><th scope="col">Título</th><th id="coluna-disciplina" scope="col">Disciplina</th><th scope="col">Tipo</th><th scope="col">Data</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead>
+                  <tbody id="itens"></tbody>
+                </table>
+              </div>
+            </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="dialogo-disciplina" aria-labelledby="titulo-nova-disciplina" class="app-dialog border-0 rounded shadow p-0">
+    <form id="form-disciplina">
+      <div class="modal-header px-3 py-3 border-bottom"><h2 class="h5 mb-0" id="titulo-nova-disciplina">Nova disciplina</h2></div>
+      <div class="modal-body p-3">
+        <div class="alert alert-danger" role="alert" hidden></div>
+        <div class="mb-3"><label for="codigo" class="form-label">Código</label><input id="codigo" name="codigo" class="form-control" required></div>
+        <div class="mb-3"><label for="nome" class="form-label">Nome</label><input id="nome" name="nome" class="form-control" required></div>
+        <div class="mb-3"><label for="professor" class="form-label">Professor</label><input id="professor" name="professor" class="form-control"></div>
+        <div class="row g-3">
+          <div class="col-sm-6"><label for="sala" class="form-label">Sala ou link</label><input id="sala" name="sala" class="form-control"></div>
+          <div class="col-sm-6"><label for="horario" class="form-label">Horário</label><input id="horario" name="horario" class="form-control"></div>
+        </div>
+      </div>
+      <div class="modal-footer p-3 border-top gap-2"><button type="button" class="btn btn-secondary" data-fechar>Cancelar</button><button class="btn btn-primary">Cadastrar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-item" aria-labelledby="titulo-novo-item" class="app-dialog border-0 rounded shadow p-0">
+    <form id="form-item">
+      <div class="modal-header px-3 py-3 border-bottom"><h2 class="h5 mb-0" id="titulo-novo-item">Novo item</h2></div>
+      <div class="modal-body p-3">
+        <div class="alert alert-danger" role="alert" hidden></div>
+        <div class="mb-3"><label for="tipo" class="form-label">Tipo</label><select id="tipo" name="tipo" class="form-select"><option value="pratica">Atividade prática</option><option value="grupo">Trabalho em grupo</option><option value="lembrete">Lembrete</option></select></div>
+        <div class="mb-3"><label for="titulo" class="form-label">Título</label><input id="titulo" name="titulo" class="form-control" minlength="4" required></div>
+        <div class="mb-3"><label for="descricao" class="form-label">Descrição</label><textarea id="descricao" name="descricao" class="form-control" rows="2" minlength="4" required></textarea></div>
+        <div class="mb-3"><label for="prazo" id="rotulo-prazo" class="form-label">Data limite</label><input id="prazo" name="prazo" class="form-control" type="date" required></div>
+        <fieldset id="campos-origem">
+          <div class="mb-3"><label for="origem" class="form-label">Origem</label><select id="origem" name="origem" class="form-select"><option value="PROFESSOR">Professor</option><option value="AUTOESTUDO">Autoestudo</option></select></div>
+        </fieldset>
+        <fieldset id="campos-pratica">
+          <div class="mb-3"><label for="link" class="form-label">Link de entrega</label><input id="link" name="link" class="form-control" type="url"></div>
+          <div><label for="checklist" class="form-label">Checklist</label><textarea id="checklist" name="checklist" class="form-control" rows="2" placeholder="Um item por linha"></textarea></div>
+        </fieldset>
+        <fieldset id="campos-grupo" hidden disabled>
+          <div class="mb-3"><label for="colegas" class="form-label">Colegas de equipe</label><textarea id="colegas" name="colegas" class="form-control" rows="2" placeholder="Um nome por linha" required></textarea></div>
+          <div class="mb-3"><label for="papel" class="form-label">Papel do aluno</label><input id="papel" name="papel" class="form-control" required></div>
+          <fieldset>
+            <legend class="h6">Etapas</legend>
+            <div id="etapas"></div>
+            <button id="adicionar-etapa" type="button" class="btn btn-sm btn-outline-primary mt-2">Adicionar etapa</button>
+          </fieldset>
+        </fieldset>
+        <fieldset id="campos-lembrete" hidden disabled>
+          <div class="mb-3"><label for="etiqueta" class="form-label">Etiqueta</label><input id="etiqueta" name="etiqueta" class="form-control" required></div>
+          <div class="form-check"><input id="fixado" name="fixado" type="checkbox" class="form-check-input"><label for="fixado" class="form-check-label">Fixar lembrete</label></div>
+        </fieldset>
+      </div>
+      <div class="modal-footer p-3 border-top gap-2"><button type="button" class="btn btn-secondary" data-fechar>Cancelar</button><button class="btn btn-primary">Cadastrar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-detalhe" aria-labelledby="titulo-detalhe" class="app-dialog border-0 rounded shadow p-0">
+    <div class="modal-header px-3 py-3 border-bottom"><h2 class="h5 mb-0" id="titulo-detalhe"></h2></div>
+    <div class="modal-body p-3" id="detalhe"></div>
+    <div class="modal-footer p-3 border-top"><button type="button" class="btn btn-secondary" data-fechar>Fechar</button></div>
+  </dialog>
+  <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

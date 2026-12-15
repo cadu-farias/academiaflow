@@ -1,4 +1,4 @@
-import type { Origem } from "./domain.model";
+import type { Origem, VisitanteItem } from "./domain.model";
 
 export abstract class ItemAcademico {
   private static proximoId = 1;
@@ -45,7 +45,11 @@ export abstract class ItemAcademico {
     return this.descricao;
   }
   getDataCriacao(): Date {
-    return this.dataCriacao;
+    return new Date(this.dataCriacao.getTime());
+  }
+
+  resumo(): string {
+    return this.titulo + " — " + this.descricao;
   }
 
   restaurarDataCriacao(dataCriacao: Date): void {
@@ -85,4 +89,5 @@ export abstract class ItemAcademico {
   abstract obterCategoria(): string;
   abstract estaPendente(): boolean;
   abstract obterExibicaoFormatada(): string;
+  abstract aceitar<T>(visitante: VisitanteItem<T>): T;
 }

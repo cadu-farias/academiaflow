@@ -27,13 +27,13 @@
 |---|---|---|---|---|
 | 1.1 | `ItemAcademico` (classe abstrata: id, titulo, descricao, dataCriacao, workspaceId + validação + métodos abstratos `obterCategoria()`, `estaPendente()`, `obterExibicaoFormatada()`) | **CADU** | Luan | :white_check_mark: |
 
-A base da hierarquia está integrada. O método concreto de resumo básico previsto no enunciado continua pendente.
+A base da hierarquia inclui o método concreto `resumo()` previsto no enunciado.
 
 ## Etapa 2 — Subclasses
 
 | # | Task | Responsável | Revisão | Status |
 |---|---|---|---|---|
-| 2.1 | `AtividadePratica` — prazo, conclusão, origem e link de entrega. O checklist está previsto no enunciado | **Luan** | CADU | :white_check_mark: Classe integrada. Checklist pendente |
+| 2.1 | `AtividadePratica` — prazo, conclusão, origem, link de entrega e checklist | **Luan** | CADU | :white_check_mark: |
 | 2.2 | `TrabalhoEmGrupo` — colegas de equipe, papel do aluno, entrega de etapas e progresso percentual | **Igor** | Luan | :white_check_mark: |
 | 2.3 | `Lembrete` — data de aviso, fixação, etiqueta e regra de pendência (RN-06) | **Felipe** | CADU | :white_check_mark: |
 
@@ -83,10 +83,18 @@ Cada PR para a `main` precisa de **1 aprovação** antes do merge.
 
 A [issue #11](https://github.com/cadu-farias/academiaflow/issues/11) acompanha a apresentação preliminar. A [issue #12](https://github.com/cadu-farias/academiaflow/issues/12) acompanha a apresentação final e a arguição.
 
+## Referência para a arguição
+
+- Na versão web, `index.html` carrega `src/main.ts`. Ele conecta Visão, Funções e Domínio. Use `npm start` para demonstrar o fluxo pela interface.
+- Em uma atividade prática, abra os detalhes e altere uma tarefa do checklist. Em um trabalho em grupo com duas etapas, mostre a escolha do responsável e a evolução de 0% para 50% e 100%.
+- Recarregue a página para mostrar que os estados, os responsáveis e a data de conclusão foram preservados pelo armazenamento local.
+- Para explicar polimorfismo, mostre `Workspace.listarEmAtraso()`. Para as operações específicas, mostre como `aceitar()` chama a operação correspondente ao tipo concreto em `VisitanteItem`.
+- Para explicar encapsulamento, compare as cópias de etapas e de datas com a alteração controlada por `marcarEtapaComoEntregue()`.
+
 ## Definição de Pronto (DoD) por task de domínio
 
 - [ ] `strict` sem `any`, sem erros de `tsc --noEmit`
-- [ ] Comportamento demonstrável via driver (`npm start`, console do navegador)
+- [ ] Comportamento demonstrável pela interface (`npm start`) ou por chamadas do domínio
 - [ ] Zero referência a DOM/localStorage no domínio (RN-09)
 - [ ] UML atualizado caso a classe/assinatura mudar
 - [ ] Revisão aprovada pelo revisor designado

@@ -3,19 +3,39 @@
  * A conclusão é registrada quando o aluno marca a atividade como feita.
  */
 import { AtividadeComPrazo } from "./AtividadeComPrazo";
-import type { Origem } from "./domain.model";
+import type { ItemChecklist, Origem, VisitanteItem } from "./domain.model";
 
 export class AtividadePratica extends AtividadeComPrazo {
-   constructor(
+  private checklist: ItemChecklist[];
+
+  constructor(
     dataLimite: Date,
     origem: Origem,
     titulo: string,
     workspaceId: string,
     descricao: string,
     private linkEntrega?: string | undefined,
+    checklist: readonly ItemChecklist[] = [],
   ) {
     super(dataLimite, origem, titulo, workspaceId, descricao);
+    this.checklist = checklist.map((item) => ({ descricao: item.descricao, feita: item.feita }));
   }
+
+  getChecklist(): readonly ItemChecklist[] {
+    return this.checklist.map((item) => ({ descricao: item.descricao, feita: item.feita }));
+  }
+
+  aceitar<T>(visitante: VisitanteItem<T>): T {
+    return visitante.visitarAtividade(this);
+  }
+
+  alternarItemChecklist(indice: number): void {
+    const item = this.checklist[indice];
+    if (item) {
+      item.feita = !item.feita;
+    }
+  }
+
   getLinkEntrega(): string | undefined {
     return this.linkEntrega;
   }

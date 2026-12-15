@@ -4,10 +4,12 @@
  * Pode ser fixado (RN-07) para aparecer no topo do workspace e no mural do dashboard.
  */
 import { ItemAcademico } from "./ItemAcademico";
+import type { VisitanteItem } from "./domain.model";
 
 export class Lembrete extends ItemAcademico {
   private fixado: boolean;
   private arquivado: boolean;
+  private dataAviso: Date | undefined;
 
   constructor(
     titulo: string,
@@ -15,7 +17,7 @@ export class Lembrete extends ItemAcademico {
     workspaceId: string,
     private etiqueta: string,
     fixado: boolean = false,
-    private dataAviso?: Date | undefined,
+    dataAviso?: Date,
   ) {
     super(titulo, descricao, workspaceId);
     if (etiqueta.trim().length === 0) {
@@ -23,10 +25,15 @@ export class Lembrete extends ItemAcademico {
     }
     this.fixado = fixado;
     this.arquivado = false;
+    this.dataAviso = dataAviso ? new Date(dataAviso.getTime()) : undefined;
   }
 
   getDataAviso(): Date | undefined {
-    return this.dataAviso;
+    return this.dataAviso ? new Date(this.dataAviso.getTime()) : undefined;
+  }
+
+  aceitar<T>(visitante: VisitanteItem<T>): T {
+    return visitante.visitarLembrete(this);
   }
 
   getEtiqueta(): string {
