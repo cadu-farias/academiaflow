@@ -27,7 +27,10 @@
         <div id="aviso-armazenamento" class="alert alert-warning py-2" role="status" hidden></div>
         <div id="mensagem" role="status" aria-live="polite"></div>
         <section id="painel" aria-labelledby="titulo-painel">
-          <h1 id="titulo-painel" class="h3 mb-3">Visão geral</h1>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h1 id="titulo-painel" class="h3 mb-0">Visão geral</h1>
+            <a href="#consulta-itens" class="btn btn-outline-primary">Consultar todos os itens</a>
+          </div>
           <div class="row g-3 mb-3" id="indicadores"></div>
           <div class="row g-3" id="listas-painel"></div>
         </section>
@@ -42,7 +45,11 @@
               <button id="novo-item" type="button" class="btn btn-primary">Novo item</button>
             </div>
           </div>
-          <div class="card course-card">
+        </section>
+        <section id="consulta-itens" class="card course-card" aria-labelledby="titulo-consulta">
+            <div class="card-header">
+              <h2 id="titulo-consulta" class="h6 mb-0">Itens de todas as disciplinas</h2>
+            </div>
             <div class="card-body">
               <div class="row g-3 mb-3">
                 <div class="col-sm-6">
@@ -70,12 +77,11 @@
               </div>
               <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 course-table">
-                  <thead class="table-light"><tr><th scope="col">Título</th><th scope="col">Tipo</th><th scope="col">Data</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead>
+                  <thead class="table-light"><tr><th scope="col">Título</th><th id="coluna-disciplina" scope="col">Disciplina</th><th scope="col">Tipo</th><th scope="col">Data</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead>
                   <tbody id="itens"></tbody>
                 </table>
               </div>
             </div>
-          </div>
         </section>
       </div>
     </div>
@@ -117,7 +123,11 @@
         <fieldset id="campos-grupo" hidden disabled>
           <div class="mb-3"><label for="colegas" class="form-label">Colegas de equipe</label><textarea id="colegas" name="colegas" class="form-control" rows="2" placeholder="Um nome por linha" required></textarea></div>
           <div class="mb-3"><label for="papel" class="form-label">Papel do aluno</label><input id="papel" name="papel" class="form-control" required></div>
-          <div><label for="etapas" class="form-label">Etapas</label><textarea id="etapas" name="etapas" class="form-control" rows="2" placeholder="Uma etapa por linha" required></textarea></div>
+          <fieldset>
+            <legend class="h6">Etapas</legend>
+            <div id="etapas"></div>
+            <button id="adicionar-etapa" type="button" class="btn btn-sm btn-outline-primary mt-2">Adicionar etapa</button>
+          </fieldset>
         </fieldset>
         <fieldset id="campos-lembrete" hidden disabled>
           <div class="mb-3"><label for="etiqueta" class="form-label">Etiqueta</label><input id="etiqueta" name="etiqueta" class="form-control" required></div>

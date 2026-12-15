@@ -23,7 +23,7 @@ export interface DadosNovoItem {
   fixado: boolean;
   colegas: string;
   papel: string;
-  etapas: string;
+  etapas: readonly { titulo: string; responsavel: string }[];
 }
 
 export class OrganizadorAcademico {
@@ -58,7 +58,10 @@ export class OrganizadorAcademico {
   }
 
   listarItens(codigo: string, busca: string, filtro: string, ordem: string): ItemAcademico[] {
-    let itens = buscarTextual(this.buscarDisciplina(codigo).listarItens(), busca);
+    const itensConsultados = codigo
+      ? this.buscarDisciplina(codigo).listarItens()
+      : this.estudante.listarWorkspaces().flatMap((disciplina) => disciplina.listarItens());
+    let itens = buscarTextual(itensConsultados, busca);
     if (filtro === "pendentes") itens = filtrarPendentes(itens);
     if (filtro === "concluidas") itens = filtrarConcluidas(itens);
     if (filtro === "fixados") itens = filtrarFixados(itens);
@@ -66,6 +69,11 @@ export class OrganizadorAcademico {
     if (ordem === "cadastro") return ordenarPorDataCadastro(itens);
     if (ordem === "origem") return ordenarPorOrigem(itens);
     return itens;
+  }
+
+  listarResponsaveis(colegasTexto: string): string[] {
+    const nomes = [this.estudante.getNome()].concat(this.separarLinhas(colegasTexto));
+    return Array.from(new Set(nomes));
   }
 
   cadastrarItem(codigo: string, dados: DadosNovoItem): void {
@@ -87,11 +95,15 @@ export class OrganizadorAcademico {
       disciplina.adicionarItem(new AtividadePratica(prazo, origem, dados.titulo, codigo, dados.descricao, dados.link || undefined, checklist));
     } else if (dados.tipo === "grupo") {
       const colegas = this.separarLinhas(dados.colegas);
-      const etapas = this.separarLinhas(dados.etapas).map((titulo) => ({
-        titulo, responsavel: this.estudante.getNome(), entregue: false,
+      const etapas = dados.etapas.map((etapa) => ({
+        titulo: etapa.titulo.trim(), responsavel: etapa.responsavel, entregue: false,
       }));
       if (!colegas.length || !etapas.length || !dados.papel.trim()) {
         throw new Error("Informe os colegas, o papel do aluno e as etapas.");
+      }
+      const responsaveis = this.listarResponsaveis(dados.colegas);
+      if (etapas.some((etapa) => !etapa.titulo || !responsaveis.includes(etapa.responsavel))) {
+        throw new Error("Preencha o título e escolha um integrante para cada etapa.");
       }
       disciplina.adicionarItem(new TrabalhoEmGrupo(prazo, origem, dados.titulo, codigo, dados.descricao, colegas, dados.papel, etapas));
     } else {

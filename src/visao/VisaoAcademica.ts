@@ -31,6 +31,8 @@ export class VisaoAcademica {
   private filtro = elemento<HTMLSelectElement>("filtro");
   private ordem = elemento<HTMLSelectElement>("ordem");
   private tipo = elemento<HTMLSelectElement>("tipo");
+  private colegas = elemento<HTMLTextAreaElement>("colegas");
+  private etapas = elemento("etapas");
   private formularioDisciplina = elemento<HTMLFormElement>("form-disciplina");
   private formularioItem = elemento<HTMLFormElement>("form-item");
   private dialogoDisciplina = elemento<HTMLDialogElement>("dialogo-disciplina");
@@ -44,7 +46,9 @@ export class VisaoAcademica {
       this.abrirFormulario(this.dialogoDisciplina, this.formularioDisciplina);
     });
     elemento("novo-item").addEventListener("click", () => {
+      this.etapas.replaceChildren();
       this.abrirFormulario(this.dialogoItem, this.formularioItem);
+      this.adicionarEtapa();
       this.atualizarCampos();
     });
     elemento("remover-disciplina").addEventListener("click", () => {
@@ -59,6 +63,8 @@ export class VisaoAcademica {
     this.formularioDisciplina.addEventListener("submit", (evento) => this.cadastrarDisciplina(evento));
     this.formularioItem.addEventListener("submit", (evento) => this.cadastrarItem(evento));
     this.tipo.addEventListener("change", () => this.atualizarCampos());
+    this.colegas.addEventListener("input", () => this.atualizarResponsaveis());
+    elemento("adicionar-etapa").addEventListener("click", () => this.adicionarEtapa(true));
     this.busca.addEventListener("input", () => this.renderizarItens());
     this.filtro.addEventListener("change", () => this.renderizarItens());
     this.ordem.addEventListener("change", () => this.renderizarItens());
@@ -92,6 +98,38 @@ export class VisaoAcademica {
     campos.disabled = !exibir;
   }
 
+  private adicionarEtapa(focar = false): void {
+    const etapa = criar("div", "border rounded p-2 mb-2");
+    const campos = criar("div", "row g-2");
+    const titulo = criar("input", "form-control");
+    titulo.name = "tituloEtapa";
+    titulo.required = true;
+    const responsavel = criar("select", "form-select");
+    responsavel.name = "responsavelEtapa";
+    responsavel.required = true;
+    const rotuloTitulo = criar("label", "col-sm-6", "Título da etapa");
+    const rotuloResponsavel = criar("label", "col-sm-6", "Responsável");
+    rotuloTitulo.append(titulo);
+    rotuloResponsavel.append(responsavel);
+    campos.append(rotuloTitulo, rotuloResponsavel);
+    etapa.append(campos, botao("Remover etapa", "btn-sm btn-outline-secondary mt-2", () => {
+      etapa.remove();
+    }));
+    this.etapas.append(etapa);
+    this.atualizarResponsaveis();
+    if (focar) titulo.focus();
+  }
+
+  private atualizarResponsaveis(): void {
+    const nomes = this.funcoes.listarResponsaveis(this.colegas.value);
+    this.etapas.querySelectorAll<HTMLSelectElement>("select").forEach((campo) => {
+      const selecionado = campo.value;
+      campo.replaceChildren(new Option("Selecione", ""));
+      for (const nome of nomes) campo.add(new Option(nome, nome));
+      campo.value = nomes.includes(selecionado) ? selecionado : "";
+    });
+  }
+
   private cadastrarDisciplina(evento: Event): void {
     evento.preventDefault();
     const dados = new FormData(this.formularioDisciplina);
@@ -110,6 +148,11 @@ export class VisaoAcademica {
   private cadastrarItem(evento: Event): void {
     evento.preventDefault();
     const dados = new FormData(this.formularioItem);
+    const responsaveis = dados.getAll("responsavelEtapa");
+    const etapas = dados.getAll("tituloEtapa").map((titulo, indice) => ({
+      titulo: String(titulo),
+      responsavel: String(responsaveis[indice] ?? ""),
+    }));
     try {
       this.funcoes.cadastrarItem(this.codigo, {
         tipo: textoCampo(dados, "tipo"),
@@ -123,7 +166,7 @@ export class VisaoAcademica {
         fixado: dados.has("fixado"),
         colegas: textoCampo(dados, "colegas"),
         papel: textoCampo(dados, "papel"),
-        etapas: textoCampo(dados, "etapas"),
+        etapas,
       });
       this.dialogoItem.close();
       this.selecionarDisciplina(this.codigo);
@@ -166,8 +209,12 @@ export class VisaoAcademica {
 
     elemento("painel").hidden = this.codigo !== "";
     elemento("disciplina").hidden = this.codigo === "";
+    elemento("consulta-itens").classList.toggle("mt-3", !this.codigo);
+    elemento("titulo-consulta").textContent = this.codigo ? "Itens da disciplina" : "Itens de todas as disciplinas";
+    elemento("coluna-disciplina").hidden = this.codigo !== "";
     if (!this.codigo) {
       this.renderizarPainel();
+      this.renderizarItens();
       return;
     }
     const disciplina = this.funcoes.buscarDisciplina(this.codigo);
@@ -247,7 +294,6 @@ export class VisaoAcademica {
   }
 
   private renderizarItens(): void {
-    if (!this.codigo) return;
     const tabela = elemento("itens");
     const itens = this.funcoes.listarItens(this.codigo, this.busca.value, this.filtro.value, this.ordem.value);
     tabela.replaceChildren();
@@ -256,8 +302,12 @@ export class VisaoAcademica {
       const detalhes = this.funcoes.detalharItem(item);
       const acoes = criar("td");
       acoes.append(botao("Ver detalhes", "btn-sm btn-outline-secondary", () => this.abrirDetalhe(item)));
+      linha.append(criar("td", "fw-medium", item.getTitulo()));
+      if (!this.codigo) {
+        const disciplina = this.funcoes.buscarDisciplina(item.getWorkspaceId());
+        linha.append(criar("td", "text-nowrap", disciplina.getCodigo()));
+      }
       linha.append(
-        criar("td", "fw-medium", item.getTitulo()),
         criar("td", "", item.obterCategoria()),
         criar("td", "text-nowrap", this.formatarData(item.getDataLimite() ?? detalhes.aviso)),
         this.criarSituacao(item),
@@ -268,7 +318,7 @@ export class VisaoAcademica {
     if (!itens.length) {
       const linha = criar("tr");
       const celula = criar("td", "text-body-secondary", "Nenhum item encontrado.");
-      celula.colSpan = 5;
+      celula.colSpan = this.codigo ? 5 : 6;
       linha.append(celula);
       tabela.append(linha);
     }
@@ -359,6 +409,7 @@ export class VisaoAcademica {
   private alterarItem(item: ItemAcademico, acao: string, indice = 0): void {
     this.funcoes.alterarItem(item.getWorkspaceId(), item.getId(), acao, indice);
     this.renderizarAvisoArmazenamento();
+    if (!this.codigo) this.renderizarPainel();
     this.renderizarItens();
     if (acao === "remover") {
       this.dialogoDetalhe.close();
