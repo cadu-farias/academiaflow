@@ -18,6 +18,7 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
     colegasDeEquipe: readonly string[],
     private readonly papelDoAluno: string,
     etapas: readonly EtapaTrabalho[],
+    dataConclusao?: Date,
   ) {
     super(dataLimite, origem, titulo, workspaceId, descricao);
 
@@ -28,7 +29,7 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
 
     this.colegasDeEquipe = colegasDeEquipe.slice();
     this.etapas = this.copiarEtapas(etapas);
-    this.atualizarConclusao();
+    this.atualizarConclusao(dataConclusao);
   }
 
   getColegasDeEquipe(): string[] {
@@ -97,9 +98,9 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
     return copias;
   }
 
-  private atualizarConclusao(): void {
+  private atualizarConclusao(dataConclusao?: Date): void {
     if (this.progressoPercentual() === 100) {
-      this.registrarConclusao();
+      this.registrarConclusao(dataConclusao);
     }
   }
 }

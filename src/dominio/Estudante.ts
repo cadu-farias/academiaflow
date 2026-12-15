@@ -6,8 +6,8 @@ interface WorkspaceDoEstudante {
   listarItens(): readonly ItemAcademico[];
 }
 
-export class Estudante {
-  private workspaces: WorkspaceDoEstudante[] = [];
+export class Estudante<T extends WorkspaceDoEstudante = WorkspaceDoEstudante> {
+  private workspaces: T[] = [];
 
   constructor(private nome: string) {}
 
@@ -15,17 +15,30 @@ export class Estudante {
     return this.nome;
   }
 
-  adicionarWorkspace(workspace: WorkspaceDoEstudante): void {
+  adicionarWorkspace(workspace: T): void {
     const codigo = workspace.getCodigo();
 
-    if (this.workspaces.some((item) => item.getCodigo() === codigo)) {
+    if (this.buscarWorkspace(codigo)) {
       throw new Error("Workspace já cadastrado");
     }
 
     this.workspaces.push(workspace);
   }
 
-  listarWorkspaces(): readonly WorkspaceDoEstudante[] {
+  buscarWorkspace(codigo: string): T | undefined {
+    return this.workspaces.find((workspace) => workspace.getCodigo() === codigo);
+  }
+
+  removerWorkspace(codigo: string): boolean {
+    const indice = this.workspaces.findIndex((workspace) => workspace.getCodigo() === codigo);
+    if (indice === -1) {
+      return false;
+    }
+    this.workspaces.splice(indice, 1);
+    return true;
+  }
+
+  listarWorkspaces(): readonly T[] {
     return this.workspaces.slice();
   }
 

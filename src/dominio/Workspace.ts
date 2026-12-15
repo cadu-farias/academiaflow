@@ -64,8 +64,8 @@ export class Workspace {
     return true;
   }
 
-  listarItens(): readonly ItemAcademico[] {
-    return this.listarFixadosNoTopo();
+  listarItens(fixadosNoTopo = true): readonly ItemAcademico[] {
+    return fixadosNoTopo ? this.listarFixadosNoTopo() : this.itens.slice();
   }
 
   listarPendentes(): readonly ItemAcademico[] {

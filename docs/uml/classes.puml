@@ -21,6 +21,11 @@ interface EtapaTrabalho {
   + entregue: boolean
 }
 
+interface ItemChecklist {
+  + descricao: string {readOnly}
+  + feita: boolean
+}
+
 ' ===== Hierarquia de itens =====
 
 abstract class ItemAcademico {
@@ -65,7 +70,10 @@ abstract class AtividadeComPrazo {
 
 class AtividadePratica {
   - linkEntrega: string?
+  - checklist: ItemChecklist[]
   + getLinkEntrega(): string?
+  + getChecklist(): readonly ItemChecklist[]
+  + alternarItemChecklist(indice: number): void
   + marcarComoConcluida(dataConclusao?: Date): void
   + obterCategoria(): string
   + obterExibicaoFormatada(): string
@@ -83,7 +91,7 @@ class TrabalhoEmGrupo {
   + obterCategoria(): string
   + obterExibicaoFormatada(): string
   - copiarEtapas(etapas: readonly EtapaTrabalho[]): EtapaTrabalho[]
-  - atualizarConclusao(): void
+  - atualizarConclusao(dataConclusao?: Date): void
 }
 
 class Lembrete {
@@ -124,7 +132,7 @@ class Workspace {
   + adicionarItem(item: ItemAcademico): void
   + buscarItem(id: string): ItemAcademico?
   + removerItem(id: string): boolean
-  + listarItens(): readonly ItemAcademico[] «cópia»
+  + listarItens(fixadosNoTopo?: boolean): readonly ItemAcademico[] «cópia»
   + listarPendentes(): readonly ItemAcademico[]
   + listarConcluidos(): readonly ItemAcademico[]
   + listarEmAtraso(): readonly ItemAcademico[]
@@ -133,12 +141,14 @@ class Workspace {
   + listarFixadosNoTopo(): readonly ItemAcademico[]
 }
 
-class Estudante {
+class "Estudante<T>" as Estudante {
   - nome: string
-  - workspaces: WorkspaceDoEstudante[] «protegida»
+  - workspaces: T[] «protegida»
   + getNome(): string
-  + adicionarWorkspace(workspace: WorkspaceDoEstudante): void
-  + listarWorkspaces(): readonly WorkspaceDoEstudante[] «cópia»
+  + adicionarWorkspace(workspace: T): void
+  + buscarWorkspace(codigo: string): T?
+  + removerWorkspace(codigo: string): boolean
+  + listarWorkspaces(): readonly T[] «cópia»
   + proximosPrazosDaSemana(): ItemAcademico[] «7 dias»
   + atividadesEmAtraso(): ItemAcademico[]
   + muralFixados(): ItemAcademico[]
@@ -168,6 +178,7 @@ AtividadeComPrazo <|-- TrabalhoEmGrupo
 ItemAcademico <|-- Lembrete
 
 AtividadeComPrazo --> Origem
+AtividadePratica *-- "0..*" ItemChecklist : checklist
 TrabalhoEmGrupo *-- "0..*" EtapaTrabalho : etapas
 
 Workspace ..|> WorkspaceDoEstudante
