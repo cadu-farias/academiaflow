@@ -25,7 +25,7 @@ export class AtividadePratica extends ItemAcademico {
   getDataConclusao(): Date | undefined {
     return this.dataConclusao;
   }
-  getOrigem(): string {
+  getOrigem(): Origem {
     return this.origem;
   }
   getLinkEntrega(): string | undefined {
