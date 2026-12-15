@@ -1,26 +1,24 @@
 {
   "estudante": {
-    "nome": "CADU",
+    "nome": "Estudante de demonstração",
     "workspaces": [
       {
-        "codigo": "ADS0330",
+        "codigo": "DEMO-POO",
         "nome": "Programação Orientada a Objetos",
-        "professor": "Iallen Gábio",
-        "salaOuLink": "Laboratório 3",
-        "horario": "Segunda e Quarta, 19:00 - 20:40",
+        "professor": "Docente de POO (exemplo)",
         "itens": [
           {
             "tipo": "TRABALHO_EM_GRUPO",
             "titulo": "Trabalho Final: AcademiaFlow",
-            "descricao": "Implementar o domínio do sistema organizador acadêmico em TypeScript com o grupo (CADU, Luan, Igor, Felipe, Elryan).",
-            "dataLimite": "2026-12-05",
+            "descricao": "Implementar e demonstrar um organizador acadêmico em TypeScript com a equipe de exemplo.",
+            "dataLimite": "2026-12-18",
             "origem": "PROFESSOR",
-            "colegasDeEquipe": ["Luan", "Igor", "Felipe", "Elryan"],
+            "colegasDeEquipe": ["Colega A", "Colega B", "Colega C"],
             "papelDoAluno": "Coordenação do domínio e da base ItemAcademico",
             "etapas": [
-              { "titulo": "Classe base ItemAcademico", "responsavel": "CADU", "entregue": false },
-              { "titulo": "Subclasses", "responsavel": "Luan/Igor/Felipe", "entregue": false },
-              { "titulo": "Workspace e Dashboard", "responsavel": "Elryan/CADU", "entregue": false }
+              { "titulo": "Classe base ItemAcademico", "responsavel": "Estudante de demonstração", "entregue": true },
+              { "titulo": "Subclasses", "responsavel": "Equipe de exemplo", "entregue": true },
+              { "titulo": "Integração de Workspace e dashboard", "responsavel": "Colega A", "entregue": false }
             ],
             "dataCriacao": "2026-11-09"
           },
@@ -28,9 +26,9 @@
             "tipo": "ATIVIDADE_PRATICA",
             "titulo": "Lista de exercícios — Herança e Polimorfismo",
             "descricao": "Resolver a lista da unidade sobre herança, polimorfismo e classes abstratas.",
-            "dataLimite": "2026-11-12",
+            "dataLimite": "2026-12-11",
             "origem": "PROFESSOR",
-            "dataCriacao": "2026-11-02",
+            "dataCriacao": "2026-12-07",
             "checklist": [
               { "descricao": "Questões 1 a 5", "feita": true },
               { "descricao": "Questões 6 a 10", "feita": false }
@@ -38,114 +36,146 @@
           },
           {
             "tipo": "LEMBRETE",
-            "titulo": "Prova escrita 2 — leva documento com foto",
-            "descricao": "Prova da disciplina leva documento oficial com foto.",
-            "dataAviso": "2026-11-24",
+            "titulo": "Revisão de POO — levar o notebook",
+            "descricao": "Abrir o projeto e testar a demonstração antes do ensaio.",
+            "dataAviso": "2026-12-18",
             "fixado": true,
             "etiqueta": "Aviso de Aula",
-            "dataCriacao": "2026-11-03"
+            "dataCriacao": "2026-12-13"
           }
         ]
       },
       {
-        "codigo": "ADS0304",
+        "codigo": "DEMO-BD",
         "nome": "Banco de Dados I",
-        "professor": "Professor BD",
-        "salaOuLink": null,
-        "horario": "Terça e Quinta, 19:00 - 20:40",
+        "professor": "Docente de Banco de Dados (exemplo)",
         "itens": [
           {
             "tipo": "ATIVIDADE_PRATICA",
             "titulo": "Modelagem ER — Projeto do banco da padaria",
             "descricao": "Modelar entidade-relacionamento e normalizar até 3FN.",
-            "dataLimite": "2026-11-06",
+            "dataLimite": "2026-12-12",
             "origem": "PROFESSOR",
-            "dataCriacao": "2026-10-28"
+            "dataCriacao": "2026-12-08"
           },
           {
             "tipo": "ATIVIDADE_PRATICA",
             "titulo": "Autoestudo — Joins avançados",
             "descricao": "Revisar LEFT/RIGHT/FULL JOIN com exercícios próprios.",
-            "dataLimite": "2026-11-13",
+            "dataLimite": "2026-12-20",
             "origem": "AUTOESTUDO",
-            "dataCriacao": "2026-11-01",
+            "dataCriacao": "2026-12-09",
             "checklist": [{ "descricao": "Assistir material da aula", "feita": false }]
           },
           {
             "tipo": "LEMBRETE",
             "titulo": "Biblioteca: reservar livro de SQL",
             "descricao": "Reservar exemplar na biblioteca da unidade.",
-            "dataAviso": "2026-11-11",
+            "dataAviso": "2026-12-18",
             "fixado": false,
             "etiqueta": "Material Necessário",
-            "dataCriacao": "2026-11-04"
+            "dataCriacao": "2026-12-10"
+          },
+          {
+            "tipo": "TRABALHO_EM_GRUPO",
+            "titulo": "Consultas SQL para o projeto da padaria",
+            "descricao": "Montar consultas de vendas e conferir o resultado com os dados de exemplo.",
+            "dataLimite": "2026-12-21",
+            "origem": "PROFESSOR",
+            "colegasDeEquipe": ["Colega A", "Colega B"],
+            "papelDoAluno": "Revisão das consultas de vendas",
+            "etapas": [
+              { "titulo": "Preparar consultas com junções", "responsavel": "Colega A", "entregue": true },
+              { "titulo": "Conferir os resultados", "responsavel": "Colega B", "entregue": false }
+            ],
+            "dataCriacao": "2026-12-10"
           }
         ]
       },
       {
-        "codigo": "ADS0402",
+        "codigo": "DEMO-ES",
         "nome": "Engenharia de Software",
-        "professor": "Professor ES",
-        "salaOuLink": null,
-        "horario": "Quarta, 20:50 - 22:30",
+        "professor": "Docente de Engenharia de Software (exemplo)",
         "itens": [
           {
             "tipo": "TRABALHO_EM_GRUPO",
             "titulo": "Refatoração de código legado em grupos",
             "descricao": "Aplicar refatorações no código legado do professor e entregar relatório.",
-            "dataLimite": "2026-11-20",
+            "dataLimite": "2026-12-21",
             "origem": "PROFESSOR",
             "colegasDeEquipe": ["Colega A", "Colega B", "Colega C"],
             "papelDoAluno": "Pesquisa bibliográfica",
             "etapas": [
               { "titulo": "Identificar code smells", "responsavel": "todos", "entregue": true },
-              { "titulo": "Aplicar refatorações", "responsavel": "Coleta A", "entregue": false },
-              { "titulo": "Relatório final", "responsavel": "Coleta B", "entregue": false }
+              { "titulo": "Aplicar refatorações", "responsavel": "Colega A", "entregue": false },
+              { "titulo": "Relatório final", "responsavel": "Colega B", "entregue": false }
             ],
-            "dataCriacao": "2026-10-30"
+            "dataCriacao": "2026-12-08"
           },
           {
             "tipo": "ATIVIDADE_PRATICA",
             "titulo": "Leitura: caps. 1 e 2 (RSL para Eng. Software)",
             "descricao": "Leitura da bibliografia básica para a atividade do Classroom.",
-            "dataLimite": "2026-11-15",
+            "dataLimite": "2026-12-15",
             "origem": "PROFESSOR",
-            "dataCriacao": "2026-10-12",
-            "dataConclusao": "2026-11-08"
+            "dataCriacao": "2026-12-10",
+            "dataConclusao": "2026-12-14"
           },
           {
             "tipo": "LEMBRETE",
             "titulo": "Apresentação dos grupos: ordem sorteada",
-            "descricao": "Confira a ordem no Classroom antes do dia 20.",
-            "dataAviso": "2026-11-20",
+            "descricao": "Consultar no Classroom a sequência de apresentação das equipes.",
+            "dataAviso": "2026-12-16",
             "fixado": false,
             "etiqueta": "Recado do Professor",
-            "dataCriacao": "2026-11-05"
+            "dataCriacao": "2026-12-11"
           }
         ]
       },
       {
-        "codigo": "ADS0298",
+        "codigo": "DEMO-SO",
         "nome": "Sistemas Operacionais",
-        "professor": "Professor SO",
-        "salaOuLink": null,
-        "horario": "Segunda, 20:50 - 22:30",
+        "professor": "Docente de Sistemas Operacionais (exemplo)",
         "itens": [
           {
             "tipo": "ATIVIDADE_PRATICA",
             "titulo": "Escalonamento — simulação de algoritmos",
             "descricao": "Implementar a simulação de FIFO, SJF e Round Robin.",
-            "dataLimite": "2026-11-18",
+            "dataLimite": "2026-12-13",
             "origem": "PROFESSOR",
-            "dataCriacao": "2026-11-04"
+            "dataCriacao": "2026-12-08"
           },
           {
             "tipo": "ATIVIDADE_PRATICA",
             "titulo": "Autoestudo — Revisar anotações do módulo 1",
             "descricao": "Revisar anotações para as duas avaliações escritas.",
-            "dataLimite": "2026-11-09",
+            "dataLimite": "2026-12-16",
             "origem": "AUTOESTUDO",
-            "dataCriacao": "2026-10-25"
+            "dataCriacao": "2026-12-09",
+            "dataConclusao": "2026-12-14"
+          },
+          {
+            "tipo": "TRABALHO_EM_GRUPO",
+            "titulo": "Comparação de políticas de escalonamento",
+            "descricao": "Comparar o tempo de espera dos processos usando os mesmos dados em cada política.",
+            "dataLimite": "2026-12-19",
+            "origem": "PROFESSOR",
+            "colegasDeEquipe": ["Colega A", "Colega B"],
+            "papelDoAluno": "Consolidação dos resultados",
+            "etapas": [
+              { "titulo": "Definir os processos de teste", "responsavel": "Colega A", "entregue": true },
+              { "titulo": "Comparar os tempos calculados", "responsavel": "Colega B", "entregue": false }
+            ],
+            "dataCriacao": "2026-12-10"
+          },
+          {
+            "tipo": "LEMBRETE",
+            "titulo": "Laboratório de SO — revisar a simulação",
+            "descricao": "Levar os exemplos de escalonamento para conferir os resultados no laboratório.",
+            "dataAviso": "2026-12-18",
+            "fixado": true,
+            "etiqueta": "Laboratório",
+            "dataCriacao": "2026-12-12"
           }
         ]
       }
