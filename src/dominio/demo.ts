@@ -6,6 +6,7 @@
  */
 import { Lembrete } from "./Lembrete";
 import { TrabalhoEmGrupo } from './TrabalhoEmGrupo';
+import dadosIniciais from '../../dados-iniciais.json';
 
 console.log("AcademiaFlow — domínio inicializado (Parcel).");
 
@@ -47,3 +48,17 @@ trabalho.marcarEtapaComoEntregue('Ensaiar a apresentação');
 console.log('Progresso após a última etapa:', trabalho.progressoPercentual()); // 100
 console.log('Trabalho pendente:', trabalho.estaPendente()); // false
 console.log('Data de conclusão:', trabalho.getDataConclusao());
+
+// --- Cenário de dados iniciais (Igor) ---
+console.log('Dados iniciais de', dadosIniciais.estudante.nome);
+for (let disciplina of dadosIniciais.estudante.workspaces) {
+  console.log(`${disciplina.codigo} — ${disciplina.nome} (${disciplina.itens.length} itens)`);
+  console.table(disciplina.itens, [
+    'titulo',
+    'tipo',
+    'dataLimite',
+    'dataAviso',
+    'dataConclusao',
+    'fixado',
+  ]);
+}
