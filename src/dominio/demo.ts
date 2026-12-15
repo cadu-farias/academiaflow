@@ -4,6 +4,7 @@ import { Estudante } from "./Estudante";
 import type { ItemAcademico } from "./ItemAcademico";
 import { Lembrete } from "./Lembrete";
 import { TrabalhoEmGrupo } from "./TrabalhoEmGrupo";
+import { Workspace } from "./Workspace";
 import type { Origem } from "./domain.model";
 import {
   buscarTextual,
@@ -103,14 +104,24 @@ function titulos(itens: readonly ItemAcademico[]): string[] {
 const estudante = new Estudante(dadosIniciais.estudante.nome);
 
 for (const disciplina of dadosIniciais.estudante.workspaces) {
-  const itensDaDisciplina = disciplina.itens.map((item) =>
-    criarItem(item, disciplina.codigo),
+  const workspace = new Workspace(
+    disciplina.codigo,
+    disciplina.nome,
+    disciplina.professor,
   );
 
-  estudante.adicionarWorkspace({
-    getCodigo: () => disciplina.codigo,
-    listarItens: () => itensDaDisciplina.slice(),
-  });
+  for (const item of disciplina.itens) {
+    workspace.adicionarItem(criarItem(item, workspace.getCodigo()));
+  }
+
+  estudante.adicionarWorkspace(workspace);
+  console.log(
+    workspace.getNome(),
+    workspace.totalAtividades(),
+    "atividades",
+    workspace.taxaConclusao(),
+    "% concluídas",
+  );
 }
 
 const workspaces = estudante.listarWorkspaces();
