@@ -1,24 +1,24 @@
 {
   "estudante": {
-    "nome": "Estudante de demonstração",
+    "nome": "Igor Thyago",
     "workspaces": [
       {
-        "codigo": "DEMO-POO",
+        "codigo": "POO",
         "nome": "Programação Orientada a Objetos",
-        "professor": "Docente de POO (exemplo)",
+        "professor": "Iallen Gábio Sousa Santos",
         "itens": [
           {
             "tipo": "TRABALHO_EM_GRUPO",
             "titulo": "Trabalho Final: AcademiaFlow",
-            "descricao": "Implementar e demonstrar um organizador acadêmico em TypeScript com a equipe de exemplo.",
+            "descricao": "Implementar e demonstrar um organizador acadêmico em TypeScript com a equipe.",
             "dataLimite": "2026-12-18",
             "origem": "PROFESSOR",
-            "colegasDeEquipe": ["Colega A", "Colega B", "Colega C"],
-            "papelDoAluno": "Coordenação do domínio e da base ItemAcademico",
+            "colegasDeEquipe": ["Luan Vitor", "Antônio Felipe", "Carlos Eduardo"],
+            "papelDoAluno": "Implementação de TrabalhoEmGrupo e preparação dos dados de demonstração",
             "etapas": [
-              { "titulo": "Classe base ItemAcademico", "responsavel": "Estudante de demonstração", "entregue": true },
-              { "titulo": "Subclasses", "responsavel": "Equipe de exemplo", "entregue": true },
-              { "titulo": "Integração de Workspace e dashboard", "responsavel": "Colega A", "entregue": false }
+              { "titulo": "Classe base ItemAcademico", "responsavel": "Carlos Eduardo", "entregue": true },
+              { "titulo": "Subclasses", "responsavel": "Igor Thyago, Luan Vitor e Antônio Felipe", "entregue": true },
+              { "titulo": "Integração de Workspace e dashboard", "responsavel": "Carlos Eduardo e Luan Vitor", "entregue": false }
             ],
             "dataCriacao": "2026-11-09"
           },
@@ -46,9 +46,9 @@
         ]
       },
       {
-        "codigo": "DEMO-BD",
+        "codigo": "BD1",
         "nome": "Banco de Dados I",
-        "professor": "Docente de Banco de Dados (exemplo)",
+        "professor": "Wanderson de Vasconcelos",
         "itens": [
           {
             "tipo": "ATIVIDADE_PRATICA",
@@ -82,20 +82,20 @@
             "descricao": "Montar consultas de vendas e conferir o resultado com os dados de exemplo.",
             "dataLimite": "2026-12-21",
             "origem": "PROFESSOR",
-            "colegasDeEquipe": ["Colega A", "Colega B"],
+            "colegasDeEquipe": ["Luan Vitor", "Antônio Felipe"],
             "papelDoAluno": "Revisão das consultas de vendas",
             "etapas": [
-              { "titulo": "Preparar consultas com junções", "responsavel": "Colega A", "entregue": true },
-              { "titulo": "Conferir os resultados", "responsavel": "Colega B", "entregue": false }
+              { "titulo": "Preparar consultas com junções", "responsavel": "Luan Vitor", "entregue": true },
+              { "titulo": "Conferir os resultados", "responsavel": "Antônio Felipe", "entregue": false }
             ],
             "dataCriacao": "2026-12-10"
           }
         ]
       },
       {
-        "codigo": "DEMO-ES",
+        "codigo": "ES",
         "nome": "Engenharia de Software",
-        "professor": "Docente de Engenharia de Software (exemplo)",
+        "professor": "Mayllon Veras",
         "itens": [
           {
             "tipo": "TRABALHO_EM_GRUPO",
@@ -103,12 +103,12 @@
             "descricao": "Aplicar refatorações no código legado do professor e entregar relatório.",
             "dataLimite": "2026-12-21",
             "origem": "PROFESSOR",
-            "colegasDeEquipe": ["Colega A", "Colega B", "Colega C"],
+            "colegasDeEquipe": ["Luan Vitor", "Antônio Felipe", "Carlos Eduardo"],
             "papelDoAluno": "Pesquisa bibliográfica",
             "etapas": [
               { "titulo": "Identificar code smells", "responsavel": "todos", "entregue": true },
-              { "titulo": "Aplicar refatorações", "responsavel": "Colega A", "entregue": false },
-              { "titulo": "Relatório final", "responsavel": "Colega B", "entregue": false }
+              { "titulo": "Aplicar refatorações", "responsavel": "Luan Vitor", "entregue": false },
+              { "titulo": "Relatório final", "responsavel": "Antônio Felipe", "entregue": false }
             ],
             "dataCriacao": "2026-12-08"
           },
@@ -133,9 +133,9 @@
         ]
       },
       {
-        "codigo": "DEMO-SO",
+        "codigo": "SO",
         "nome": "Sistemas Operacionais",
-        "professor": "Docente de Sistemas Operacionais (exemplo)",
+        "professor": "Maykol Sampaio",
         "itens": [
           {
             "tipo": "ATIVIDADE_PRATICA",
@@ -160,11 +160,11 @@
             "descricao": "Comparar o tempo de espera dos processos usando os mesmos dados em cada política.",
             "dataLimite": "2026-12-19",
             "origem": "PROFESSOR",
-            "colegasDeEquipe": ["Colega A", "Colega B"],
+            "colegasDeEquipe": ["Luan Vitor", "Antônio Felipe"],
             "papelDoAluno": "Consolidação dos resultados",
             "etapas": [
-              { "titulo": "Definir os processos de teste", "responsavel": "Colega A", "entregue": true },
-              { "titulo": "Comparar os tempos calculados", "responsavel": "Colega B", "entregue": false }
+              { "titulo": "Definir os processos de teste", "responsavel": "Luan Vitor", "entregue": true },
+              { "titulo": "Comparar os tempos calculados", "responsavel": "Antônio Felipe", "entregue": false }
             ],
             "dataCriacao": "2026-12-10"
           },
