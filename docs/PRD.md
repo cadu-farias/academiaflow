@@ -24,19 +24,19 @@ O produto **não** armazena boletins nem calcula notas: o foco é o gerenciament
 
 ## 3. Escopo
 
-### 3.1 Nesta fase (Domínio — camada de POO)
+### 3.1 Domínio em TypeScript
 
 - Modelagem completa das classes do domínio em TypeScript (tipagem estrita, **sem `any`**)
 - Herança + polimorfismo via hierarquia `ItemAcademico`
 - Coleções protegidas (encapsulamento) e agregação via `Workspace`
 - Consultas: filtros, ordenações, busca textual, dashboard
 - Dados iniciais realistas para demonstração
-- Validação do comportamento via driver com Parcel (`npm start`, saída no console do navegador)
+- Validação do comportamento pelo domínio e demonstração pela interface com Parcel (`npm start`)
 
-### 3.2 Fora do escopo desta fase (Camada de Visão)
+### 3.2 Funções e visão
 
-- Interface web (HTML/CSS/JS de renderização), LocalStorage e modais
-- Serão implementados **posteriormente, com apoio de ferramentas de IA**, consumindo a API do domínio (permitido e incentivado pelo professor — seções 6.1 e 6.2 do enunciado)
+- Interface web em HTML, CSS e Bootstrap para cadastro, navegação e consultas
+- Camada de Funções para coordenar as operações e a persistência local no navegador
 
 ## 4. Requisitos Funcionais
 
@@ -82,7 +82,9 @@ O produto **não** armazena boletins nem calcula notas: o foco é o gerenciament
 
 ```
 src/dominio/            ← camada pura (entidades, regras, coleções)
-src/visao/              ← futuro frontend com IA (fora do escopo atual)
+src/funcoes/            ← operações da aplicação e armazenamento
+src/visao/              ← interface web
+src/main.ts             ← conexão das camadas
 ```
 
 Pilares aplicados: Encapsulamento + invariantes (RN-01/02/08), Herança + Polimorfismo (hierarquia `ItemAcademico`), Composição/Agregação (`Workspace` gerencia o ciclo de vida dos itens; `Estudante` agrega workspaces).
@@ -92,7 +94,7 @@ Pilares aplicados: Encapsulamento + invariantes (RN-01/02/08), Herança + Polimo
 1. Repositório Git público com histórico de commits e `README.md` (`npm install` + `npm start`)
 2. Diagrama UML em PlantUML (`docs/uml/classes.puml` + imagem exportada)
 3. `dados-iniciais.json`
-4. Driver de demonstração com Parcel (`src/dominio/demo.ts`, `npm start`)
+4. Aplicação web demonstrável com Parcel (`npm start`)
 
 ## 8. Critérios de Aceite
 
@@ -101,7 +103,7 @@ Pilares aplicados: Encapsulamento + invariantes (RN-01/02/08), Herança + Polimo
 - [x] Hierarquia consumida polimorficamente (sem `instanceof` no código de consumo)
 - [x] Todos os RFs demonstráveis via chamadas do domínio/console
 - [x] UML fiel ao código (atributos, visibilidade, métodos, relacionamentos)
-- [x] Cada integrante explica integralmente a própria classe (arguição individual)
+- [ ] Cada integrante explica integralmente a própria classe (arguição individual)
 
 ## 9. Métricas de Sucesso
 

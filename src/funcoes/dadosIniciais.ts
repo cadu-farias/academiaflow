@@ -182,24 +182,26 @@ function exportarItem(item: ItemAcademico): ItemSalvo {
     origem: item.getOrigem(),
   };
 
-  if (item instanceof AtividadePratica) {
-    dados.tipo = "ATIVIDADE_PRATICA";
-    dados.linkEntrega = item.getLinkEntrega();
-    dados.checklist = item.getChecklist();
-  } else if (item instanceof TrabalhoEmGrupo) {
-    dados.tipo = "TRABALHO_EM_GRUPO";
-    dados.colegasDeEquipe = item.getColegasDeEquipe();
-    dados.papelDoAluno = item.getPapelDoAluno();
-    dados.etapas = item.getEtapas();
-  } else if (item instanceof Lembrete) {
-    dados.tipo = "LEMBRETE";
-    dados.etiqueta = item.getEtiqueta();
-    dados.fixado = item.estaFixado();
-    dados.arquivado = item.estaArquivado();
-    dados.dataAviso = item.getDataAviso()?.toISOString();
-  } else {
-    throw new Error("Tipo de item desconhecido.");
-  }
+  item.aceitar<void>({
+    visitarAtividade(atividade) {
+      dados.tipo = "ATIVIDADE_PRATICA";
+      dados.linkEntrega = atividade.getLinkEntrega();
+      dados.checklist = atividade.getChecklist();
+    },
+    visitarTrabalho(trabalho) {
+      dados.tipo = "TRABALHO_EM_GRUPO";
+      dados.colegasDeEquipe = trabalho.getColegasDeEquipe();
+      dados.papelDoAluno = trabalho.getPapelDoAluno();
+      dados.etapas = trabalho.getEtapas();
+    },
+    visitarLembrete(lembrete) {
+      dados.tipo = "LEMBRETE";
+      dados.etiqueta = lembrete.getEtiqueta();
+      dados.fixado = lembrete.estaFixado();
+      dados.arquivado = lembrete.estaArquivado();
+      dados.dataAviso = lembrete.getDataAviso()?.toISOString();
+    },
+  });
 
   return dados;
 }

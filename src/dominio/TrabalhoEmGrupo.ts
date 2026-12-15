@@ -3,7 +3,7 @@
  * O trabalho é concluído quando todas as etapas são entregues.
  */
 import { AtividadeComPrazo } from './AtividadeComPrazo';
-import type { EtapaTrabalho, Origem } from './domain.model';
+import type { EtapaTrabalho, Origem, VisitanteItem } from './domain.model';
 
 export class TrabalhoEmGrupo extends AtividadeComPrazo {
   private readonly colegasDeEquipe: string[];
@@ -34,6 +34,10 @@ export class TrabalhoEmGrupo extends AtividadeComPrazo {
 
   getColegasDeEquipe(): string[] {
     return this.colegasDeEquipe.slice();
+  }
+
+  aceitar<T>(visitante: VisitanteItem<T>): T {
+    return visitante.visitarTrabalho(this);
   }
 
   getPapelDoAluno(): string {

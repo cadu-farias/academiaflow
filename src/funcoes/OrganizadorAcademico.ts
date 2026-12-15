@@ -4,12 +4,17 @@ import type { ItemAcademico } from "../dominio/ItemAcademico";
 import { Lembrete } from "../dominio/Lembrete";
 import { TrabalhoEmGrupo } from "../dominio/TrabalhoEmGrupo";
 import { Workspace } from "../dominio/Workspace";
-import type { Origem } from "../dominio/domain.model";
+import type { EtapaTrabalho, ItemChecklist, Origem } from "../dominio/domain.model";
 import type { ArmazenamentoAcademico } from "./ArmazenamentoAcademico";
 import {
   buscarTextual, filtrarConcluidas, filtrarFixados, filtrarPendentes,
-  ordenarPorDataCadastro, ordenarPorOrigem, ordenarPorPrazo,
+  ordenarFixadosNoTopo, ordenarPorDataCadastro, ordenarPorOrigem, ordenarPorPrazo,
 } from "../dominio/consultas";
+
+type DetalhesItem =
+  | { tipo: "pratica"; checklist: readonly ItemChecklist[]; link: string | undefined }
+  | { tipo: "grupo"; etapas: readonly EtapaTrabalho[]; colegas: readonly string[]; papel: string; progresso: number }
+  | { tipo: "lembrete"; aviso: Date | undefined; etiqueta: string };
 
 export interface DadosNovoItem {
   tipo: string;
@@ -59,16 +64,16 @@ export class OrganizadorAcademico {
 
   listarItens(codigo: string, busca: string, filtro: string, ordem: string): ItemAcademico[] {
     const itensConsultados = codigo
-      ? this.buscarDisciplina(codigo).listarItens()
+      ? this.buscarDisciplina(codigo).listarItens(false)
       : this.estudante.listarWorkspaces().flatMap((disciplina) => disciplina.listarItens());
     let itens = buscarTextual(itensConsultados, busca);
     if (filtro === "pendentes") itens = filtrarPendentes(itens);
     if (filtro === "concluidas") itens = filtrarConcluidas(itens);
     if (filtro === "fixados") itens = filtrarFixados(itens);
-    if (ordem === "prazo") return ordenarPorPrazo(itens);
-    if (ordem === "cadastro") return ordenarPorDataCadastro(itens);
-    if (ordem === "origem") return ordenarPorOrigem(itens);
-    return itens;
+    if (ordem === "prazo") itens = ordenarPorPrazo(itens);
+    if (ordem === "cadastro") itens = ordenarPorDataCadastro(itens);
+    if (ordem === "origem") itens = ordenarPorOrigem(itens);
+    return codigo ? ordenarFixadosNoTopo(itens) : itens;
   }
 
   listarResponsaveis(colegasTexto: string): string[] {
@@ -113,22 +118,25 @@ export class OrganizadorAcademico {
   }
 
   detalharItem(item: ItemAcademico) {
-    const pratica = item instanceof AtividadePratica ? item : undefined;
-    const grupo = item instanceof TrabalhoEmGrupo ? item : undefined;
-    const lembrete = item instanceof Lembrete ? item : undefined;
-    return {
-      pratica: pratica !== undefined,
-      grupo: grupo !== undefined,
-      lembrete: lembrete !== undefined,
-      checklist: pratica?.getChecklist() ?? [],
-      etapas: grupo?.getEtapas() ?? [],
-      colegas: grupo?.getColegasDeEquipe() ?? [],
-      papel: grupo?.getPapelDoAluno(),
-      progresso: grupo?.progressoPercentual(),
-      aviso: lembrete?.getDataAviso(),
-      etiqueta: lembrete?.getEtiqueta(),
-      link: pratica?.getLinkEntrega(),
-    };
+    return item.aceitar<DetalhesItem>({
+      visitarAtividade: (atividade) => ({
+        tipo: "pratica",
+        checklist: atividade.getChecklist(),
+        link: atividade.getLinkEntrega(),
+      }),
+      visitarTrabalho: (trabalho) => ({
+        tipo: "grupo",
+        etapas: trabalho.getEtapas(),
+        colegas: trabalho.getColegasDeEquipe(),
+        papel: trabalho.getPapelDoAluno(),
+        progresso: trabalho.progressoPercentual(),
+      }),
+      visitarLembrete: (lembrete) => ({
+        tipo: "lembrete",
+        aviso: lembrete.getDataAviso(),
+        etiqueta: lembrete.getEtiqueta(),
+      }),
+    });
   }
 
   alterarItem(codigo: string, id: string, acao: string, indice: number): void {
@@ -136,13 +144,23 @@ export class OrganizadorAcademico {
     const item = disciplina.buscarItem(id);
     if (!item) throw new Error("Item não encontrado.");
 
-    if (acao === "remover") disciplina.removerItem(id);
-    if (acao === "concluir" && item instanceof AtividadePratica) item.marcarComoConcluida();
-    if (acao === "fixar" && item instanceof Lembrete) item.alternarFixacao();
-    if (acao === "checklist" && item instanceof AtividadePratica) item.alternarItemChecklist(indice);
-    if (acao === "etapa" && item instanceof TrabalhoEmGrupo) {
-      const etapa = item.getEtapas()[indice];
-      if (etapa) item.marcarEtapaComoEntregue(etapa.titulo);
+    if (acao === "remover") {
+      disciplina.removerItem(id);
+    } else {
+      item.aceitar<void>({
+        visitarAtividade(atividade) {
+          if (acao === "concluir") atividade.marcarComoConcluida();
+          if (acao === "checklist") atividade.alternarItemChecklist(indice);
+        },
+        visitarLembrete(lembrete) {
+          if (acao === "fixar") lembrete.alternarFixacao();
+        },
+        visitarTrabalho(trabalho) {
+          if (acao !== "etapa") return;
+          const etapa = trabalho.getEtapas()[indice];
+          if (etapa) trabalho.marcarEtapaComoEntregue(etapa.titulo);
+        },
+      });
     }
     this.armazenamento.salvar(this.estudante);
   }

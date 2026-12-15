@@ -294,12 +294,18 @@ export class VisaoAcademica {
   }
 
   private renderizarItens(): void {
+    if (this.codigo) {
+      const disciplina = this.funcoes.buscarDisciplina(this.codigo);
+      const taxa = disciplina.taxaConclusao().toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+      elemento("metricas-disciplina").textContent = "Total de atividades: " + disciplina.totalAtividades() + " · Conclusão: " + taxa + "%";
+    }
     const tabela = elemento("itens");
     const itens = this.funcoes.listarItens(this.codigo, this.busca.value, this.filtro.value, this.ordem.value);
     tabela.replaceChildren();
     for (const item of itens) {
       const linha = criar("tr");
       const detalhes = this.funcoes.detalharItem(item);
+      const data = detalhes.tipo === "lembrete" ? detalhes.aviso : item.getDataLimite();
       const acoes = criar("td");
       acoes.append(botao("Ver detalhes", "btn-sm btn-outline-secondary", () => this.abrirDetalhe(item)));
       linha.append(criar("td", "fw-medium", item.getTitulo()));
@@ -309,7 +315,7 @@ export class VisaoAcademica {
       }
       linha.append(
         criar("td", "", item.obterCategoria()),
-        criar("td", "text-nowrap", this.formatarData(item.getDataLimite() ?? detalhes.aviso)),
+        criar("td", "text-nowrap", this.formatarData(data)),
         this.criarSituacao(item),
         acoes,
       );
@@ -357,19 +363,20 @@ export class VisaoAcademica {
     detalhe.append(criar("p", "text-body-secondary mb-2", item.obterCategoria() + " · " + this.situacao(item)));
     detalhe.append(criar("p", "", item.getDescricao()));
 
-    const data = item.getDataLimite() ?? dados.aviso;
-    if (data) detalhe.append(criar("p", "small", (dados.lembrete ? "Aviso · " : "Prazo · ") + this.formatarData(data)));
-    if (dados.etiqueta) detalhe.append(criar("p", "small", "Etiqueta · " + dados.etiqueta));
-    if (dados.grupo) {
+    const data = dados.tipo === "lembrete" ? dados.aviso : item.getDataLimite();
+    if (data) detalhe.append(criar("p", "small", (dados.tipo === "lembrete" ? "Aviso · " : "Prazo · ") + this.formatarData(data)));
+    if (dados.tipo === "lembrete") detalhe.append(criar("p", "small", "Etiqueta · " + dados.etiqueta));
+    if (dados.tipo === "grupo") {
       detalhe.append(criar("p", "small", "Equipe · " + dados.colegas.join(", ")));
-      detalhe.append(criar("p", "small", "Papel · " + dados.papel + " · " + Math.round(dados.progresso ?? 0) + "% entregue"));
+      detalhe.append(criar("p", "small", "Papel · " + dados.papel + " · " + Math.round(dados.progresso) + "% entregue"));
     }
-    if (dados.link) {
+    if (dados.tipo === "pratica" && dados.link) {
       const link = criar("a", "d-block mb-3", dados.link);
       if (/^https?:\/\//i.test(dados.link)) link.href = dados.link;
       detalhe.append(link);
     }
-    for (const [indice, tarefa] of dados.checklist.entries()) {
+    const checklist = dados.tipo === "pratica" ? dados.checklist : [];
+    for (const [indice, tarefa] of checklist.entries()) {
       const linha = criar("div", "form-check mb-2");
       const campo = criar("input", "form-check-input");
       campo.type = "checkbox";
@@ -381,7 +388,8 @@ export class VisaoAcademica {
       linha.append(campo, rotulo);
       detalhe.append(linha);
     }
-    for (const [indice, etapa] of dados.etapas.entries()) {
+    const etapas = dados.tipo === "grupo" ? dados.etapas : [];
+    for (const [indice, etapa] of etapas.entries()) {
       const linha = criar("div", "d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom py-2");
       linha.append(criar("span", "", etapa.titulo + " · " + etapa.responsavel));
       if (etapa.entregue) {
@@ -393,10 +401,10 @@ export class VisaoAcademica {
     }
 
     const acoes = criar("div", "d-flex flex-wrap gap-2 mt-3");
-    if (dados.pratica && item.estaPendente()) {
+    if (dados.tipo === "pratica" && item.estaPendente()) {
       acoes.append(botao("Concluir atividade", "btn-primary", () => this.alterarItem(item, "concluir")));
     }
-    if (dados.lembrete) {
+    if (dados.tipo === "lembrete") {
       acoes.append(botao(item.estaFixado() ? "Desafixar" : "Fixar lembrete", "btn-outline-primary", () => this.alterarItem(item, "fixar")));
     }
     acoes.append(botao("Remover item", "btn-outline-danger", () => {

@@ -20,6 +20,21 @@ export function filtrarFixados(
   return itens.filter((item) => item.estaFixado() && !item.estaArquivado());
 }
 
+export function ordenarFixadosNoTopo(itens: readonly ItemAcademico[]): ItemAcademico[] {
+  const fixados: ItemAcademico[] = [];
+  const demais: ItemAcademico[] = [];
+
+  for (const item of itens) {
+    if (item.estaFixado() && !item.estaArquivado()) {
+      fixados.push(item);
+    } else {
+      demais.push(item);
+    }
+  }
+
+  return fixados.concat(demais);
+}
+
 export function ordenarPorPrazo(
   itens: readonly ItemAcademico[],
 ): ItemAcademico[] {

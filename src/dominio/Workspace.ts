@@ -1,4 +1,4 @@
-import { filtrarConcluidas, filtrarPendentes } from "./consultas";
+import { filtrarConcluidas, filtrarPendentes, ordenarFixadosNoTopo } from "./consultas";
 import type { ItemAcademico } from "./ItemAcademico";
 
 export class Workspace {
@@ -94,17 +94,6 @@ export class Workspace {
   }
 
   listarFixadosNoTopo(): readonly ItemAcademico[] {
-    const fixados: ItemAcademico[] = [];
-    const demais: ItemAcademico[] = [];
-
-    for (const item of this.itens) {
-      if (item.estaFixado() && !item.estaArquivado()) {
-        fixados.push(item);
-      } else {
-        demais.push(item);
-      }
-    }
-
-    return fixados.concat(demais);
+    return ordenarFixadosNoTopo(this.itens);
   }
 }

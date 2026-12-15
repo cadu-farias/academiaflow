@@ -9,8 +9,18 @@
  * window, document, localStorage ou alert.
  */
 
+import type { AtividadePratica } from "./AtividadePratica";
+import type { Lembrete } from "./Lembrete";
+import type { TrabalhoEmGrupo } from "./TrabalhoEmGrupo";
+
 /** Origem da atividade: pedida pelo professor ou meta do próprio aluno. */
 export type Origem = "PROFESSOR" | "AUTOESTUDO";
+
+export interface VisitanteItem<T> {
+  visitarAtividade(item: AtividadePratica): T;
+  visitarTrabalho(item: TrabalhoEmGrupo): T;
+  visitarLembrete(item: Lembrete): T;
+}
 
 /** Item opcional de checklist de uma AtividadePratica. */
 export interface ItemChecklist {
