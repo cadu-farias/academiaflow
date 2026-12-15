@@ -6,7 +6,7 @@ import { AtividadeComPrazo } from "./AtividadeComPrazo";
 import type { Origem } from "./domain.model";
 
 export class AtividadePratica extends AtividadeComPrazo {
-  constructor(
+   constructor(
     dataLimite: Date,
     origem: Origem,
     titulo: string,
@@ -14,21 +14,7 @@ export class AtividadePratica extends AtividadeComPrazo {
     descricao: string,
     private linkEntrega?: string | undefined,
   ) {
-    super(titulo, descricao, workspaceId);
-    this.dataLimite = dataLimite;
-    this.concluida = false;
-    this.origem = origem;
-    this.linkEntrega = linkEntrega;
-    this.dataConclusao = undefined;
-  }
-  getDataLimite(): Date {
-    return this.dataLimite;
-  }
-  getDataConclusao(): Date | undefined {
-    return this.dataConclusao;
-  }
-  getOrigem(): Origem | undefined {
-    return this.origem;
+    super(dataLimite, origem, titulo, workspaceId, descricao);
   }
   getLinkEntrega(): string | undefined {
     return this.linkEntrega;
