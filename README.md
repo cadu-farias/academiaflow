@@ -11,8 +11,7 @@ Estudante organiza o semestre letivo em **Workspaces de Disciplina**, cada um co
 | CADU | `ItemAcademico` (base) + `Workspace` + README | Luan / Igor |
 | Luan | `AtividadePratica` + `Estudante` + Dashboard + Filtros/Ordenação/Busca | CADU / Igor |
 | Igor | `TrabalhoEmGrupo` + `dados-iniciais.json` + CI | Luan / CADU |
-| Felipe | `Lembrete` + UML | CADU / Igor / Elryan |
-| Elryan | Revisão do UML | — |
+| Felipe | `Lembrete` + UML | CADU / Igor |
 
 ## Pré-requisitos
 
@@ -43,7 +42,7 @@ AcademiaFlow/
 │   │   ├── AtividadePratica.ts    ← subclasse                    (Luan)
 │   │   ├── TrabalhoEmGrupo.ts     ← subclasse                    (Igor)
 │   │   ├── Lembrete.ts            ← subclasse                    (Felipe)
-│   │   ├── Workspace.ts           ← agregado/disciplina          (Elryan)
+│   │   ├── Workspace.ts           ← agregado/disciplina          (CADU)
 │   │   ├── Estudante.ts           ← dashboard global             (CADU)
 │   │   ├── consultas.ts           ← filtros + ordenação + busca  (Luan)
 │   │   └── demo.ts                ← driver de demonstração (npm start) — todos atualizam
