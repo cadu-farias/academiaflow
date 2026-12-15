@@ -54,8 +54,12 @@ export abstract class AtividadeComPrazo extends ItemAcademico {
     return Math.ceil(tempoRestante / milissegundosPorDia);
   }
 
-  protected registrarConclusao(): void {
-    this.dataConclusao = new Date();
+  protected registrarConclusao(dataConclusao: Date = new Date()): void {
+    if (!Number.isFinite(dataConclusao.getTime())) {
+      throw new Error("Data de conclusão inválida");
+    }
+
+    this.dataConclusao = new Date(dataConclusao.getTime());
     this.concluida = true;
   }
 }

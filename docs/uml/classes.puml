@@ -24,6 +24,7 @@ interface EtapaTrabalho {
 ' ===== Hierarquia de itens =====
 
 abstract class ItemAcademico {
+  - {static} proximoId: number
   - id: string
   - titulo: string
   - descricao: string
@@ -35,6 +36,7 @@ abstract class ItemAcademico {
   + getTitulo(): string
   + getDescricao(): string
   + getDataCriacao(): Date
+  + restaurarDataCriacao(dataCriacao: Date): void
   + getWorkspaceId(): string
   + getDataLimite(): Date?
   + getDataConclusao(): Date?
@@ -58,13 +60,13 @@ abstract class AtividadeComPrazo {
   + estaPendente(): boolean
   + verificarSeAtrasada(): boolean
   + calcularDiasRestantes(): number
-  # registrarConclusao(): void
+  # registrarConclusao(dataConclusao?: Date): void
 }
 
 class AtividadePratica {
   - linkEntrega: string?
   + getLinkEntrega(): string?
-  + marcarComoConcluida(): void
+  + marcarComoConcluida(dataConclusao?: Date): void
   + obterCategoria(): string
   + obterExibicaoFormatada(): string
 }
@@ -80,7 +82,7 @@ class TrabalhoEmGrupo {
   + progressoPercentual(): number
   + obterCategoria(): string
   + obterExibicaoFormatada(): string
-  - copiarEtapas(etapas: EtapaTrabalho[]): EtapaTrabalho[]
+  - copiarEtapas(etapas: readonly EtapaTrabalho[]): EtapaTrabalho[]
   - atualizarConclusao(): void
 }
 
@@ -104,7 +106,7 @@ class Lembrete {
 
 interface WorkspaceDoEstudante {
   + getCodigo(): string
-  + listarItens(): ItemAcademico[]
+  + listarItens(): readonly ItemAcademico[]
 }
 
 class Workspace {
@@ -115,16 +117,20 @@ class Workspace {
   - horario: string?
   - itens: ItemAcademico[] «protegida»
   + getCodigo(): string
+  + getNome(): string
+  + getProfessor(): string
+  + getSalaOuLink(): string?
+  + getHorario(): string?
   + adicionarItem(item: ItemAcademico): void
   + buscarItem(id: string): ItemAcademico?
   + removerItem(id: string): boolean
-  + listarItens(): ItemAcademico[] «cópia»
-  + listarPendentes(): ItemAcademico[]
-  + listarConcluidos(): ItemAcademico[]
-  + listarEmAtraso(): ItemAcademico[]
+  + listarItens(): readonly ItemAcademico[] «cópia»
+  + listarPendentes(): readonly ItemAcademico[]
+  + listarConcluidos(): readonly ItemAcademico[]
+  + listarEmAtraso(): readonly ItemAcademico[]
   + totalAtividades(): number
   + taxaConclusao(): number «%»
-  + listarFixadosNoTopo(): ItemAcademico[]
+  + listarFixadosNoTopo(): readonly ItemAcademico[]
 }
 
 class Estudante {
@@ -132,7 +138,7 @@ class Estudante {
   - workspaces: WorkspaceDoEstudante[] «protegida»
   + getNome(): string
   + adicionarWorkspace(workspace: WorkspaceDoEstudante): void
-  + listarWorkspaces(): WorkspaceDoEstudante[] «cópia»
+  + listarWorkspaces(): readonly WorkspaceDoEstudante[] «cópia»
   + proximosPrazosDaSemana(): ItemAcademico[] «7 dias»
   + atividadesEmAtraso(): ItemAcademico[]
   + muralFixados(): ItemAcademico[]
@@ -144,20 +150,15 @@ class Estudante {
 }
 
 class consultas <<módulo>> {
-  + {static} filtrarPendentes(itens: ItemAcademico[]): ItemAcademico[]
-  + {static} filtrarConcluidas(itens: ItemAcademico[]): ItemAcademico[]
-  + {static} filtrarFixados(itens: ItemAcademico[]): ItemAcademico[]
-  + {static} ordenarPorPrazo(itens: ItemAcademico[]): ItemAcademico[]
-  + {static} ordenarPorDataCadastro(itens: ItemAcademico[]): ItemAcademico[]
-  + {static} ordenarPorOrigem(itens: ItemAcademico[]): ItemAcademico[]
-  + {static} buscarTextual(itens: ItemAcademico[], termo: string): ItemAcademico[]
+  + {static} filtrarPendentes(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} filtrarConcluidas(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} filtrarFixados(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} ordenarPorPrazo(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} ordenarPorDataCadastro(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} ordenarPorOrigem(itens: readonly ItemAcademico[]): ItemAcademico[]
+  + {static} buscarTextual(itens: readonly ItemAcademico[], termo: string): ItemAcademico[]
   - {static} normalizarTexto(texto: string): string
 }
-
-note right of Workspace
-  Em implementação (RD-05).
-  Assinaturas conforme a issue #5.
-end note
 
 ' ===== Relacionamentos =====
 
@@ -173,5 +174,6 @@ Workspace ..|> WorkspaceDoEstudante
 Workspace o-- "0..*" ItemAcademico : gerencia (agregação)
 Estudante o-- "0..*" WorkspaceDoEstudante : gerencia (agregação)
 Estudante ..> consultas : usa
+Workspace ..> consultas : usa
 consultas ..> ItemAcademico : filtra / ordena
 @enduml
