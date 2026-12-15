@@ -1,6 +1,8 @@
+import type { Origem } from "./domain.model";
+
 export abstract class ItemAcademico {
   private id: string;
-  private dataCriacao: Date
+  private dataCriacao: Date;
 
   constructor(
     private titulo: string,
@@ -47,7 +49,29 @@ export abstract class ItemAcademico {
   getWorkspaceId(): string {
     return this.workspaceId;
   }
+  getDataLimite(): Date | undefined {
+    return undefined;
+  }
 
+  getDataConclusao(): Date | undefined {
+    return undefined;
+  }
+
+  getOrigem(): Origem | undefined {
+    return undefined;
+  }
+
+  verificarSeAtrasada(): boolean {
+    return false;
+  }
+
+  estaFixado(): boolean {
+    return false;
+  }
+
+  estaArquivado(): boolean {
+    return false;
+  }
   abstract obterCategoria(): string;
   abstract estaPendente(): boolean;
   abstract obterExibicaoFormatada(): string;
