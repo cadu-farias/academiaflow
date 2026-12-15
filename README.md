@@ -8,7 +8,7 @@ Estudante organiza o semestre letivo em **Workspaces de Disciplina**, cada um co
 
 | Membro | Papel / Classes | Revisor |
 |---|---|---|
-| CADU | `ItemAcademico` (base) + `Workspace` + README | Luan / Felipe |
+| CADU | `ItemAcademico` (base) + `Workspace` + README | Luan / Igor |
 | Luan | `AtividadePratica` + `Estudante` + Dashboard + Filtros/Ordenação/Busca | CADU / Igor |
 | Igor | `TrabalhoEmGrupo` + `dados-iniciais.json` + CI | Luan / CADU |
 | Felipe | `Lembrete` + UML | CADU / Igor |
@@ -42,8 +42,8 @@ AcademiaFlow/
 │   │   ├── AtividadePratica.ts    ← subclasse                    (Luan)
 │   │   ├── TrabalhoEmGrupo.ts     ← subclasse                    (Igor)
 │   │   ├── Lembrete.ts            ← subclasse                    (Felipe)
-│   │   ├── Workspace.ts           ← agregado/disciplina          (Elryan)
-│   │   ├── Estudante.ts           ← dashboard global             (CADU)
+│   │   ├── Workspace.ts           ← agregado/disciplina          (CADU)
+│   │   ├── Estudante.ts           ← dashboard global             (Luan)
 │   │   ├── consultas.ts           ← filtros + ordenação + busca  (Luan)
 │   │   └── demo.ts                ← driver de demonstração (npm start) — todos atualizam
 │   └── visao/                     ← FUTURO frontend com IA (não criar arquivos agora)
