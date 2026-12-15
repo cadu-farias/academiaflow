@@ -34,7 +34,7 @@ export function ordenarPorDataCadastro(
   itens: readonly ItemAcademico[],
 ): ItemAcademico[] {
   return itens.slice().sort((a, b) => {
-    return b.getDataCriacao().getTime() - a.getDataCriacao().getTime();
+    return a.getDataCriacao().getTime() - b.getDataCriacao().getTime();
   });
 }
 
