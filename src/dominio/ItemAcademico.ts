@@ -1,6 +1,9 @@
+import type { Origem } from "./domain.model";
+
 export abstract class ItemAcademico {
+  private static proximoId = 1;
   private id: string;
-  private dataCriacao: Date
+  private dataCriacao: Date;
 
   constructor(
     private titulo: string,
@@ -14,7 +17,8 @@ export abstract class ItemAcademico {
       throw new Error("Descrição inválida");
     }
 
-    this.id = `i-${Date.now()}`;
+    this.id = `i-${Date.now()}-${ItemAcademico.proximoId}`;
+    ItemAcademico.proximoId += 1;
     this.titulo = titulo;
     this.descricao = descricao;
     this.workspaceId = workspaceId;
@@ -44,10 +48,40 @@ export abstract class ItemAcademico {
     return this.dataCriacao;
   }
 
+  restaurarDataCriacao(dataCriacao: Date): void {
+    if (!Number.isFinite(dataCriacao.getTime())) {
+      throw new Error("Data de criação inválida");
+    }
+
+    this.dataCriacao = new Date(dataCriacao.getTime());
+  }
+
   getWorkspaceId(): string {
     return this.workspaceId;
   }
+  getDataLimite(): Date | undefined {
+    return undefined;
+  }
 
+  getDataConclusao(): Date | undefined {
+    return undefined;
+  }
+
+  getOrigem(): Origem | undefined {
+    return undefined;
+  }
+
+  verificarSeAtrasada(): boolean {
+    return false;
+  }
+
+  estaFixado(): boolean {
+    return false;
+  }
+
+  estaArquivado(): boolean {
+    return false;
+  }
   abstract obterCategoria(): string;
   abstract estaPendente(): boolean;
   abstract obterExibicaoFormatada(): string;
